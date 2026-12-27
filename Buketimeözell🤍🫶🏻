@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sana Özel ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#260b20,#7d244b);
+color:white;text-align:center;
+min-height:100vh;
+}
+main{padding:35px 20px}
+h1{color:#ffd1e4}
+button{
+border:0;border-radius:25px;
+padding:14px 25px;
+background:#ff80ad;color:white;
+font-size:17px;margin:10px;
+}
+input{
+padding:14px;border-radius:12px;
+border:0;text-align:center;
+font-size:18px;width:190px;
+}
+#surprise{display:none}
+.flower{font-size:65px;margin-top:35px}
+.letter{
+background:#fff0f5;color:#672344;
+padding:25px;border-radius:20px;
+line-height:1.8;margin-top:25px;
+}
+.heart{font-size:35px}
+</style>
+</head>
+<body>
+<main>
+<section id="lock">
+<div class="flower">💐</div>
+<h1>Sana Özel Bir Sayfa ❤️</h1>
+<p>Bu küçük sürprizi görmek için şifreyi gir.</p>
+<input id="pass" type="password" placeholder="Şifre">
+<br>
+<button onclick="unlock()">Aç ❤️</button>
+<p id="error"></p>
+</section>
+
+<section id="surprise">
+<div class="flower">🌷</div>
+<h1>Seni Seviyorum ❤️</h1>
+<div class="letter">
+<h2>Canım benim...</h2>
+<p>
+Belki kelimeler hissettiklerimi anlatmaya yetmez.
+Ama bilmeni isterim ki sen benim için çok özelsin.
+Bu sayfayı sadece sana özel hazırladım.
+İyi ki varsın. ❤️
+</p>
+<div class="heart">❤️ ❤️ ❤️</div>
+</div>
+<h1>🐻 💕 🐻</h1>
+<h2>Benimle bir ömür geçirir misin?</h2>
+<p>Her güzel hikâyenin bir başlangıcı vardır...</p>
+<h2>SONSUZA DEK ❤️</h2>
+</section>
+</main>
+<script>
+function unlock(){
+if(document.getElementById("pass").value==="2011"){
+document.getElementById("lock").style.display="none";
+document.getElementById("surprise").style.display="block";
+}else{
+document.getElementById("error").innerText="Şifre yanlış ❤️";
+}
+}
+</script>
+</body>
+</html>
+
+HTML
