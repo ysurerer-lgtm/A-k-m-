@@ -1,194 +1,233 @@
 
-HTML
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buket'im 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>buketim 🤍</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-min-height:100vh;
-background:linear-gradient(145deg,#100d20,#49334f,#171329);
-color:white;
-font-family:Georgia,serif;
-text-align:center;
-overflow-x:hidden;
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#211526,#583d5d);
+ color:#fff;
+ font-family:Georgia,serif;
+ text-align:center;
+ overflow-x:hidden;
 }
-main{padding:25px 17px}
-h1{color:#fff}
-button{
-background:#eee5f5;
-color:#49334f;
-border:0;
-border-radius:30px;
-padding:15px 28px;
-font-size:18px;
-margin:12px;
-cursor:pointer;
+.hidden{display:none!important}
+#login{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
 }
-input{
-padding:14px;
-border:0;
-border-radius:15px;
-font-size:18px;
-text-align:center;
+.login-card{
+ width:100%;
+ max-width:430px;
+ background:#fffaff;
+ color:#543b58;
+ border-radius:28px;
+ padding:25px 20px;
+ box-shadow:0 10px 40px #0005;
 }
-#love{display:none}
-.flower{font-size:65px;margin:25px}
+.flowers{
+ font-size:45px;
+ line-height:1.5;
+ margin-bottom:12px;
+}
+.display{
+ background:#eee6ef;
+ border-radius:15px;
+ padding:15px;
+ font-size:30px;
+ letter-spacing:12px;
+ min-height:65px;
+ margin:15px 0;
+}
+.keys{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ max-width:300px;
+ margin:auto;
+}
+.keys button{
+ border:0;
+ border-radius:50%;
+ aspect-ratio:1;
+ background:#63466a;
+ color:white;
+ font-size:25px;
+}
+.keys button:active{background:#a17ba8}
+#message{min-height:25px;color:#a33}
+#love{padding:25px 12px}
 .card{
-background:#f5eff8;
-color:#49334f;
-padding:23px;
-border-radius:22px;
-margin:22px 0;
-line-height:1.9;
-box-shadow:0 5px 25px #0005;
+ background:#fffaff;
+ color:#533b58;
+ border-radius:28px;
+ max-width:600px;
+ padding:30px 15px;
+ margin:20px auto;
+ box-shadow:0 8px 30px #0003;
 }
-.hearts{
-position:fixed;
-top:-30px;
-animation:fall linear infinite;
-pointer-events:none;
-z-index:-1;
-color:white;
-}
-@keyframes fall{
-to{transform:translateY(110vh);opacity:0}
-}
+h1{font-size:42px}
+h2{font-size:29px}
+p{font-size:22px}
+.heart{font-size:35px}
 .timer{
-display:flex;
-justify-content:center;
-gap:8px;
-flex-wrap:wrap;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
 }
-.unit{
-background:#49334f;
-color:white;
-padding:12px;
-border-radius:12px;
-min-width:65px;
+.time{
+ background:#543b58;
+ color:white;
+ border-radius:18px;
+ padding:18px 12px;
+ min-width:100px;
+ font-size:25px;
 }
-.unit b{display:block;font-size:23px}
-.big{
-font-size:37px;
-font-weight:bold;
-color:#49334f;
+.time small{
+ display:block;
+ margin-top:10px;
+ font-size:15px;
+}
+.yes{
+ border:0;
+ background:#543b58;
+ color:white;
+ border-radius:30px;
+ padding:16px 30px;
+ font-size:22px;
+}
+.floating{
+ position:fixed;
+ bottom:-40px;
+ animation:float 8s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
 <body>
-<main>
 
-<section id="lock">
-<div class="flower">🤍🌸🤍</div>
-<h1 style="font-size:45px">Buket'im 🤍</h1>
-<h2>Sana çok özel bir sürprizim var...</h2>
-<p>Bu sayfayı görmek için şifremizi gir aşkım. 🤍</p>
-<input id="pass" type="password" placeholder="Şifremiz">
-<br>
-<button onclick="unlock()">Sürprizi aç 🤍</button>
-<p id="error"></p>
+<section id="login">
+ <div class="login-card">
+  <div class="flowers">🤍🌸🌿🌸🤍</div>
+  <h2>buketim 🤍</h2>
+  <p>Şifreyi girmen gerekiyor</p>
+  <div class="display" id="display">••••</div>
+  <div class="keys">
+   <button onclick="press(1)">1</button>
+   <button onclick="press(2)">2</button>
+   <button onclick="press(3)">3</button>
+   <button onclick="press(4)">4</button>
+   <button onclick="press(5)">5</button>
+   <button onclick="press(6)">6</button>
+   <button onclick="press(7)">7</button>
+   <button onclick="press(8)">8</button>
+   <button onclick="press(9)">9</button>
+   <button onclick="clearCode()">C</button>
+   <button onclick="press(0)">0</button>
+   <button onclick="checkCode()">✓</button>
+  </div>
+  <p id="message"></p>
+  <div class="flowers">🌸🤍🌸</div>
+ </div>
 </section>
 
-<section id="love">
-<div class="flower">🤍🌷🤍</div>
-<h1>Buket'im, aşkım, cicim 🤍</h1>
+<section id="love" class="hidden">
+ <div class="card">
+  <div class="heart">🤍 🤍 🤍</div>
+  <h1>buketim</h1>
+  <h2>birtanem</h2>
+  <p>güzelimm 🤍</p>
+  <p>kurban olduğum 🤍</p>
+ </div>
 
-<div class="card">
-<h2>Bir tanem... 🤍</h2>
-<p>
-Buket'im, sen benim için çok özelsin.
-Belki her zaman doğru kelimeleri bulamadım.
-Belki bazen seni üzdüm.
-Ama sana söylemek istediğim tek şey var:
-Seni çok seviyorum.
-İyi ki varsın aşkım, iyi ki hayatımdasın.
-</p>
-<div style="font-size:35px">🤍🤍🤍</div>
-</div>
+ <div class="card">
+  <h2>Birlikte geçen süre 🤍</h2>
+  <div class="timer">
+   <div class="time"><span id="days">0</span><small>Gün</small></div>
+   <div class="time"><span id="hours">0</span><small>Saat</small></div>
+   <div class="time"><span id="minutes">0</span><small>Dakika</small></div>
+   <div class="time"><span id="seconds">0</span><small>Saniye</small></div>
+  </div>
+ </div>
 
-<div class="card">
-<h2>Birlikte olduğumuz süre ⏳</h2>
-<div class="timer">
-<div class="unit"><b id="days">0</b>Gün</div>
-<div class="unit"><b id="hours">0</b>Saat</div>
-<div class="unit"><b id="minutes">0</b>Dakika</div>
-<div class="unit"><b id="seconds">0</b>Saniye</div>
-</div>
-<p>Seninle geçen her saniye çok değerli. 🤍</p>
-</div>
-
-<div class="card">
-<h2>🎵 Bizim şarkımız</h2>
-<p>Bu şarkı sana, bir tanem. 🤍</p>
-<a href="https://www.youtube.com/results?search_query=Yalin+Ki+Sen" target="_blank">
-<button>Şarkımızı dinle 🤍</button>
-</a>
-<p>Şarkıyı açınca romantik anımız başlasın.</p>
-</div>
-
-<div class="flower">🧸🤍🧸</div>
-
-<div class="card">
-<h1>Bir şey soracağım aşkım...</h1>
-<p>
-Sana yeniden kendimi anlatmak,
-seni yeniden güldürmek,
-seninle güzel günler yaşamak istiyorum.
-</p>
-<p class="big">BANA BİR ŞANS VER 🤍</p>
-<h2>Benim aşkım olur musun?</h2>
-<button onclick="yes()">EVET 🤍</button>
-<p id="answer"></p>
-</div>
-
-<h1>Sonsuza kadar sen ve ben 🤍</h1>
-<p>Buket'im, cicim, aşkım, bir tanem...</p>
-<div class="flower">🤍🌷🤍</div>
+ <div class="card">
+  <div class="heart">🤍</div>
+  <h1>Bana bir şans verir misin?</h1>
+  <p>buketim, birtanem 🤍</p>
+  <button class="yes" onclick="alert('🤍 Seni çok mutlu etmek istiyorum 🤍')">
+   Evet 🤍
+  </button>
+  <p>güzelimm 🤍</p>
+  <p>kurban olduğum</p>
+ </div>
 </section>
-</main>
+
+<audio id="music" loop>
+ <source src="https://www.youtube.com/watch?v=VIDEO_ID" type="audio/mpeg">
+</audio>
 
 <script>
-function unlock(){
-if(document.getElementById("pass").value==="2011"){
-document.getElementById("lock").style.display="none";
-document.getElementById("love").style.display="block";
-}else{
-document.getElementById("error").innerText="Şifre yanlış aşkım 🤍";
+let code="";
+
+function press(n){
+ if(code.length>=4)return;
+ code+=n;
+ document.getElementById("display").textContent=
+ "•".repeat(code.length);
+ if(code.length===4)checkCode();
 }
+function clearCode(){
+ code="";
+ document.getElementById("display").textContent="••••";
+ document.getElementById("message").textContent="";
+}
+function checkCode(){
+ if(code==="2011"){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("love").classList.remove("hidden");
+  document.getElementById("music").play().catch(()=>{});
+  setInterval(createHeart,700);
+ }else{
+  document.getElementById("message").textContent="Yanlış şifre 🤍";
+  code="";
+  document.getElementById("display").textContent="••••";
+ }
 }
 
-function yes(){
-document.getElementById("answer").innerHTML=
-"🤍🥹 İyi ki varsın Buket'im. Seni çok seviyorum bir tanem. 🤍";
-}
+const start=new Date("2026-11-01T00:00:00+03:00");
 
-function update(){
-const start=new Date(2016,10,1,15,7,0).getTime();
-let d=Math.max(0,Date.now()-start);
-document.getElementById("days").innerText=Math.floor(d/86400000);
-document.getElementById("hours").innerText=Math.floor(d%86400000/3600000);
-document.getElementById("minutes").innerText=Math.floor(d%3600000/60000);
-document.getElementById("seconds").innerText=Math.floor(d%60000/1000);
+function updateTimer(){
+ let diff=Math.max(0,Date.now()-start.getTime());
+ let total=Math.floor(diff/1000);
+ document.getElementById("days").textContent=Math.floor(total/86400);
+ document.getElementById("hours").textContent=Math.floor(total%86400/3600);
+ document.getElementById("minutes").textContent=Math.floor(total%3600/60);
+ document.getElementById("seconds").textContent=total%60;
 }
-setInterval(update,1000);
-update();
+updateTimer();
+setInterval(updateTimer,1000);
 
-function hearts(){
-let h=document.createElement("div");
-h.className="hearts";
-h.innerText="🤍";
-h.style.left=Math.random()*100+"vw";
-h.style.fontSize=(15+Math.random()*25)+"px";
-h.style.animationDuration=(5+Math.random()*5)+"s";
-document.body.appendChild(h);
-setTimeout(()=>h.remove(),10000);
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="floating";
+ h.textContent="🤍";
+ h.style.left=Math.random()*95+"vw";
+ h.style.fontSize=(18+Math.random()*22)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
 }
-setInterval(hearts,500);
 </script>
 </body>
 </html>
