@@ -11,50 +11,53 @@ body{
 margin:0;min-height:100vh;display:flex;align-items:center;
 justify-content:center;font-family:Georgia,serif;
 background:linear-gradient(135deg,#f9dce5,#f7e9d8,#f5dce9);
-overflow:hidden;color:#784e5c
+color:#784e5c;overflow:hidden;
 }
-.screen{width:100%;max-width:430px;padding:22px;text-align:center}
+.screen{width:100%;max-width:430px;padding:20px;text-align:center}
+#bookScreen{display:none}
 #login h1{font-size:32px}
-#login p{font-size:17px}
 input{
 width:100%;padding:17px;border:2px solid #e8b6c7;
 border-radius:15px;background:#fffafc;text-align:center;
-font-size:21px;outline:none;color:#784e5c
+font-size:21px;color:#784e5c;
 }
 button{
 border:0;padding:14px 30px;border-radius:25px;
-background:#d987a5;color:white;font-size:17px;margin-top:15px
+background:#d987a5;color:white;font-size:17px;margin-top:15px;
 }
 #error{color:#b64e68}
-#bookScreen{display:none}
 .book{
-width:100%;height:510px;max-height:72vh;
-position:relative;perspective:1500px;touch-action:pan-y
+height:510px;max-height:70vh;width:100%;
+position:relative;perspective:1500px;
+touch-action:pan-y;
 }
 .page{
-position:absolute;inset:0;padding:28px 22px;
+position:absolute;inset:0;padding:25px 20px;
 border-radius:5px 18px 18px 5px;
 background:linear-gradient(100deg,#f8e8d4,#fff9ed 12%,#fffaf0);
 box-shadow:5px 8px 22px #a56e7540;
 border-left:7px solid #e8d4b9;
 display:flex;flex-direction:column;
 justify-content:center;align-items:center;
-backface-visibility:hidden;transform-origin:left center;
-transition:transform .65s ease,opacity .55s
+opacity:0;pointer-events:none;
+transform:rotateY(-90deg);
+transform-origin:left center;
+transition:transform .55s ease,opacity .4s;
 }
-.page.hidden{
-opacity:0;pointer-events:none;transform:rotateY(-90deg)
+.page.active{
+opacity:1;pointer-events:auto;
+transform:rotateY(0);
+z-index:2;
 }
-.page.active{opacity:1;z-index:2}
-.page h2{font-size:27px;line-height:1.4}
-.page p{font-size:19px;line-height:1.8}
-.bear{font-size:90px;margin:12px}
-.heart{font-size:28px;margin:10px}
+.page h2{font-size:27px;line-height:1.4;color:#a65d79}
+.page p{font-size:18px;line-height:1.7}
+.bear{font-size:75px;margin:10px}
+.heart{font-size:27px;margin:8px}
 .small{font-size:13px!important;color:#bd8b9a}
-.last h2{font-size:34px;color:#c75e83;line-height:1.5}
-.last .bear{font-size:75px}
-.hint{margin-top:22px;font-size:14px;color:#936c78}
-.counter{margin-top:12px;font-size:13px;color:#a77a88}
+.last h2{font-size:35px;color:#c75e83}
+.last .bear{font-size:85px}
+.hint{font-size:14px;margin-top:20px}
+.counter{font-size:14px;margin-top:10px;color:#a77a88}
 </style>
 </head>
 <body>
@@ -62,67 +65,101 @@ opacity:0;pointer-events:none;transform:rotateY(-90deg)
 <div class="screen" id="login">
 <div style="font-size:75px">🧸💕</div>
 <h1>Küçük Bir Hikâye...</h1>
-<p>Senin için küçük bir şey hazırladım. ❤️</p>
-<input id="password" type="password" placeholder="Şifreyi gir..." autocomplete="off">
+<p>Senin için küçük bir sürpriz hazırladım. ❤️</p>
+<input id="password" type="password" placeholder="Şifreyi gir...">
 <br>
 <button onclick="enterBook()">Kitabı Aç ❤️</button>
 <p id="error"></p>
-<p class="small">Küçük bir sürpriz seni bekliyor...</p>
+<p class="small">Sadece sana özel küçük bir hikâye...</p>
 </div>
 
 <div class="screen" id="bookScreen">
-<div style="font-size:24px;margin-bottom:15px">
-🧸 Küçük Bir Tanışma Hikâyesi 🧸
-</div>
+<h2 style="font-size:23px">🧸 Küçük Bir Tanışma Hikâyesi 🧸</h2>
 
 <div class="book" id="book">
 
 <div class="page active">
 <div class="bear">🧸🌸</div>
-<h2>Bazen güzel şeyler...</h2>
-<p>
-Hiç beklemediğin bir anda,
-hiç beklemediğin biriyle tanışırsın.
-<br><br>
-Belki de bazı güzel hikâyeler
-böyle başlar. ❤️
-</p>
-<div class="heart">💕 🌷 💕</div>
-<p class="small">Küçük bir hikâyenin ilk sayfası...</p>
+<h2>1. Her şey bir tanışmayla başladı...</h2>
+<p>Bazen hayatımıza biri girer ve küçücük bir tanışma bile güzel bir hikâyenin başlangıcı olabilir.</p>
+<div class="heart">💕🌷💕</div>
+<p class="small">Bu hikâyenin ilk sayfası...</p>
 </div>
 
-<div class="page hidden">
+<div class="page">
 <div class="bear">🐻💗</div>
-<h2>Seni tanımak güzel...</h2>
-<p>
-Daha dün tanışmış olsak da
-seninle tanıştığıma gerçekten sevindim.
-<br><br>
-Belki birbirimizi daha yeni tanıyoruz
-ama seni biraz daha tanımak isterim.
-</p>
-<div class="heart">🌸 🧸 🌸</div>
-<p class="small">Güzel şeyler aceleye gelmez. ❤️</p>
+<h2>2. Güzel bir tesadüf</h2>
+<p>Daha dün tanıştık ama seninle tanışmış olmak bile yüzümde küçük bir tebessüm oluşturdu.</p>
+<div class="heart">🌸💗🌸</div>
+<p class="small">Belki de güzel tesadüfler vardır.</p>
 </div>
 
-<div class="page hidden last">
+<div class="page">
+<div class="bear">🧸🌷</div>
+<h2>3. Biraz daha tanımak...</h2>
+<p>Hakkında henüz çok şey bilmiyorum ama seni tanımak, sohbet etmek ve güzel anılar biriktirmek isterim.</p>
+<div class="heart">💕</div>
+<p class="small">Her güzel şey küçük bir adımla başlar.</p>
+</div>
+
+<div class="page">
+<div class="bear">🐻🎀</div>
+<h2>4. Küçük bir not</h2>
+<p>Umarım bu sayfaları okurken yüzünde küçük de olsa bir gülümseme oluşmuştur. Çünkü bu kitabı hazırlarken ben gülümsedim. ❤️</p>
+<div class="heart">🌸🧸🌸</div>
+</div>
+
+<div class="page">
+<div class="bear">🧸🌹</div>
+<h2>5. Gülümsemen</h2>
+<p>Belki farkında değilsin ama bazen bir insanın gülümsemesi, günün en güzel anı olabilir.</p>
+<div class="heart">💗🌷💗</div>
+<p class="small">Umarım hep gülümsersin.</p>
+</div>
+
+<div class="page">
+<div class="bear">🐻💕</div>
+<h2>6. Küçük bir itiraf</h2>
+<p>Aslında bu kitabı hazırlamamın sebebi sana sıradan bir merhaba demek istememem. Biraz farklı, biraz tatlı olsun istedim.</p>
+<div class="heart">🥹❤️</div>
+</div>
+
+<div class="page">
+<div class="bear">🧸🌈</div>
+<h2>7. Güzel anılar</h2>
+<p>Belki ileride birlikte güleceğimiz, konuşacağımız ve hatırladığımızda mutlu olacağımız güzel anılarımız olur.</p>
+<div class="heart">🌷💕🌷</div>
+<p class="small">Kim bilir, belki de...</p>
+</div>
+
+<div class="page">
+<div class="bear">🐻💌</div>
+<h2>8. Sana küçük bir mektup</h2>
+<p>Bu kadar kısa sürede seni tanıdığımı söyleyemem. Ama seni tanımak için bir fırsatım olmasını gerçekten isterim.</p>
+<div class="heart">💗🧸💗</div>
+</div>
+
+<div class="page">
+<div class="bear">🧸🥺</div>
+<h2>9. Bir dileğim var...</h2>
+<p>Umarım bu küçük sürpriz hoşuna gitmiştir. Belki bu hikâyenin devamını birlikte yazarız. Hiç acele etmeden, güzelce tanışarak...</p>
+<div class="heart">💕🌸💕</div>
+<p class="small">Son bir sayfa kaldı...</p>
+</div>
+
+<div class="page last">
 <div class="bear">🧸🥺💕</div>
-<h2>Telefon numaranı verir misin?</h2>
-<div class="heart">💗 🌷 💗</div>
-<p>
-Seni biraz daha tanımak
-ve seninle konuşmak isterim.
-</p>
+<h2>10. Telefon numaranı verir misin?</h2>
+<div class="heart">💗🌷💗</div>
+<p>Seni biraz daha tanımak ve seninle konuşmak gerçekten çok isterim.</p>
 <div class="bear">🐻❤️</div>
-<p class="small">
-Bir şans vermek istersen çok mutlu olurum...
-</p>
+<p class="small">Eğer sen de istersen... ❤️</p>
 </div>
 
 </div>
 
-<div class="hint">Sayfayı parmağınla yana kaydırarak çevir ❤️</div>
-<div class="counter" id="counter">1 / 3</div>
+<div class="hint">👆 Sayfayı parmağınla yana kaydırarak çevir.</div>
+<div class="counter" id="counter">1 / 10</div>
 </div>
 
 <script>
@@ -133,8 +170,7 @@ if(password.value.trim().toLocaleLowerCase("tr-TR")==="27aralık"){
 document.getElementById("login").style.display="none";
 document.getElementById("bookScreen").style.display="block";
 }else{
-document.getElementById("error").textContent=
-"Şifre yanlış, tekrar dene ❤️";
+document.getElementById("error").textContent="Şifre yanlış, tekrar dene ❤️";
 }
 }
 
@@ -146,26 +182,31 @@ const pages=document.querySelectorAll(".page");
 const book=document.getElementById("book");
 let current=0;
 let startX=0;
+let startY=0;
 
 function showPage(index){
 if(index<0||index>=pages.length)return;
 current=index;
+
 pages.forEach((page,i)=>{
 page.classList.toggle("active",i===current);
-page.classList.toggle("hidden",i!==current);
 });
+
 document.getElementById("counter").textContent=
 (current+1)+" / "+pages.length;
 }
 
 book.addEventListener("touchstart",e=>{
 startX=e.changedTouches[0].screenX;
+startY=e.changedTouches[0].screenY;
 },{passive:true});
 
 book.addEventListener("touchend",e=>{
-const difference=e.changedTouches[0].screenX-startX;
-if(Math.abs(difference)>45){
-showPage(current+(difference<0?1:-1));
+const diffX=e.changedTouches[0].screenX-startX;
+const diffY=e.changedTouches[0].screenY-startY;
+
+if(Math.abs(diffX)>45 && Math.abs(diffX)>Math.abs(diffY)){
+showPage(current+(diffX<0?1:-1));
 }
 },{passive:true});
 
