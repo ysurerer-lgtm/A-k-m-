@@ -1,255 +1,227 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ece'nin Kitaplığı 🤍</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#fff0f5,#f6dce8,#fff8f5);
- color:#75465c;
-}
-#login{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:linear-gradient(135deg,#f9e4ed,#fff8f5);
- position:relative;
- overflow:hidden;
-}
-.flower{
- position:absolute;
- font-size:75px;
- opacity:.3;
-}
-.f1{top:5%;left:5%}
-.f2{top:10%;right:5%}
-.f3{bottom:8%;left:8%}
-.f4{bottom:5%;right:8%}
-.card{
- background:#fff9;
- padding:35px 25px;
- border-radius:25px;
- text-align:center;
- width:100%;
- max-width:400px;
- box-shadow:0 10px 35px #b47a9433;
- position:relative;
- z-index:1;
-}
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(135deg,#fff0f5,#f4dce8,#fff8f5);color:#75465c}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.flower{position:absolute;font-size:85px;opacity:.3}
+.f1{top:5%;left:5%}.f2{top:8%;right:5%}.f3{bottom:5%;left:8%}.f4{bottom:7%;right:8%}
+.card{background:#fffaf0dd;padding:35px 25px;border-radius:25px;text-align:center;width:100%;max-width:400px;box-shadow:0 10px 35px #b47a9433;position:relative;z-index:1}
 .card h1{color:#a65f7e}
-input{
- width:100%;
- padding:15px;
- border:1px solid #d9a5b9;
- border-radius:12px;
- text-align:center;
- font-size:18px;
-}
-button{
- border:0;
- padding:13px 22px;
- border-radius:15px;
- background:#bd7895;
- color:white;
- font-size:16px;
- margin:10px;
- cursor:pointer;
-}
-#library{display:none;padding:20px;max-width:1000px;margin:auto}
-header{text-align:center;padding:25px 0}
-header h1{font-size:38px;color:#a65f7e}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:20px;
-}
-.book{
- background:#fffaf8;
- border-radius:20px;
- overflow:hidden;
- box-shadow:0 8px 25px #9d647522;
- text-align:center;
-}
-.book img{
- width:100%;
- height:220px;
- object-fit:cover;
-}
-.page{padding:20px}
-.quote{font-size:22px;line-height:1.5}
-.note{color:#a47a8b;line-height:1.6}
-.heart{font-size:30px;color:#d58ba6}
-footer{text-align:center;padding:35px}
+input{width:100%;padding:15px;border:1px solid #d9a5b9;border-radius:12px;text-align:center;font-size:18px}
+button{border:0;padding:13px 22px;border-radius:15px;background:#bd7895;color:white;font-size:16px;margin:8px;cursor:pointer}
+#library{display:none;padding:15px}
+header{text-align:center;padding:20px}
+header h1{font-size:35px;color:#a65f7e}
+.book-area{width:100%;max-width:700px;height:460px;margin:30px auto;perspective:2000px;position:relative}
+.book{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.page{position:absolute;width:100%;height:100%;background:#fffaf5;border:2px solid #e7c4d1;border-radius:12px 22px 22px 12px;box-shadow:0 10px 35px #9d647533;transform-origin:left center;transition:transform .85s ease;backface-visibility:hidden;overflow:hidden;padding:25px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y}
+.page.flipped{transform:rotateY(-180deg)}
+.page h2{color:#b46c89}
+.page .quote{font-size:23px;line-height:1.5}
+.page .note{color:#a47a8b;line-height:1.6}
+.page img{width:145px;height:145px;object-fit:contain}
+.hearts{font-size:28px}
+.controls{display:flex;justify-content:center;align-items:center;gap:15px}
+#pageNumber{font-size:17px}
+footer{text-align:center;padding:30px}
+.heart-float{position:fixed;bottom:-30px;animation:rise 6s linear forwards;z-index:999;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
 </style>
 </head>
-
 <body>
 
 <section id="login">
- <div class="flower f1">🌸</div>
- <div class="flower f2">⚜️</div>
- <div class="flower f3">🌷</div>
- <div class="flower f4">🌸</div>
-
- <div class="card">
-  <div style="font-size:45px">🤍🌷🤍</div>
-  <h1>Sana küçük bir kitaplık...</h1>
-  <p>Bu kitapların her sayfasında sana özel güzel sözler var.</p>
-  <input id="password" type="password" placeholder="Şifreni gir">
-  <br>
-  <button onclick="enter()">Kitaplığı aç ♡</button>
-  <p id="error"></p>
- </div>
+<div class="flower f1">🌸</div><div class="flower f2">🌷</div>
+<div class="flower f3">🌸</div><div class="flower f4">🌷</div>
+<div class="card">
+<div style="font-size:45px">🤍🌷🤍</div>
+<h1>Sana küçük bir kitaplık</h1>
+<p>Her sayfasında sana özel güzel sözler saklı...</p>
+<input id="password" type="password" placeholder="Şifreni gir">
+<br><button onclick="enter()">Kitaplığı aç ♡</button>
+<p id="error"></p>
+</div>
 </section>
 
 <main id="library">
 <header>
- <h1>Ece'nin Kitaplığı 🤍</h1>
- <p>Her kitapta sana ait güzel bir söz saklı...</p>
- <button onclick="music()">♫ Müziği başlat</button>
- <button onclick="hearts()">🤍 Kalp yağmuru</button>
+<h1>Ece'nin Kitaplığı 🤍</h1>
+<p>Her kitapta sana ait bir güzel söz var...</p>
+<button onclick="music()">♫ Müziği başlat / durdur</button>
+<button onclick="hearts()">🤍 Kalp yağmuru</button>
 </header>
 
-<div class="grid">
+<div class="book-area">
+<div class="book" id="book">
 
-<div class="book">
-<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçekler">
 <div class="page">
-<div class="heart">♡</div>
-<h2>Birinci Kitap</h2>
-<p class="quote">"Gülüşün çok sıcak ve samimi."</p>
-<p class="note">Gülüşün, insanın içini ısıtan en güzel şeylerden biri.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Pembe çiçekler">
-<div class="page">
-<div class="heart">♡</div>
-<h2>İkinci Kitap</h2>
-<p class="quote">"Sen şimdiye kadar tanıştığım en büyüleyici kadınlardan birisin."</p>
-<p class="note">Sende insanın kolay kolay unutamayacağı özel bir şey var.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=600" alt="Doğa">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Üçüncü Kitap</h2>
-<p class="quote">"Kimse sana canlı, büyüleyici gözlerin olduğunu söyledi mi?"</p>
-<p class="note">Gözlerin gerçekten çok etkileyici.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçek">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Dördüncü Kitap</h2>
-<p class="quote">"Düşünme şeklini beğeniyorum."</p>
-<p class="note">Olaylara bakış açın gerçekten çok güzel.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Çiçekler">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Beşinci Kitap</h2>
-<p class="quote">"Sen ilham verici bir kadınsın."</p>
-<p class="note">Kendin gibi olman bile çevrene ilham vermeye yetiyor.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçekler">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Altıncı Kitap</h2>
-<p class="quote">"Girdiğin her odayı aydınlatan harika insanlardan biri gibisin."</p>
-<p class="note">Olduğun yere güzellik ve enerji katıyorsun.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=600" alt="Doğa">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Yedinci Kitap</h2>
-<p class="quote">"Varlığın saygı uyandırıyor, diğerleri seni doğal olarak bir lider gibi görüyor."</p>
-<p class="note">Duruşunda güven veren bir taraf var.</p>
-</div></div>
-
-<div class="book">
-<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Pembe çiçek">
-<div class="page">
-<div class="heart">♡</div>
-<h2>Sekizinci Kitap</h2>
-<p class="quote">"Senin gibi bir kadına büyük saygım var."</p>
-<p class="note">Nefis, büyüleyici bir mizah anlayışın var. Beni güldürebilmen çok güzel.</p>
-</div></div>
-
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Ece'ye özel...</h2>
+<div style="font-size:75px">🌷🧸</div>
+<p class="quote">Bu kitaplığın her sayfası senin için hazırlandı.</p>
+<p class="note">Sayfaları çevir ve içindeki güzel sözleri keşfet...</p>
+<div class="hearts">♡ 🤍 ♡</div>
 </div>
 
-<footer>
-<h2>🤍 Ece 🤍</h2>
-<p>Güzel kalbin kadar güzel günlerin olsun.</p>
-</footer>
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Birinci Sayfa</h2>
+<div style="font-size:75px">🧸</div>
+<p class="quote">Gülüşün çok sıcak ve samimi.</p>
+<p class="note">Gülüşün, insanın içini ısıtan en güzel şeylerden biri.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>İkinci Sayfa</h2>
+<div style="font-size:75px">🧸🌸</div>
+<p class="quote">Sen şimdiye kadar tanıştığım en büyüleyici kadınlardan birisin.</p>
+<p class="note">Sende insanın kolay kolay unutamayacağı özel bir şey var.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Üçüncü Sayfa</h2>
+<div style="font-size:75px">🧸</div>
+<p class="quote">Kimse sana canlı, büyüleyici gözlerin olduğunu söyledi mi?</p>
+<p class="note">Gözlerin gerçekten çok etkileyici.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Dördüncü Sayfa</h2>
+<div style="font-size:75px">🧸🌷</div>
+<p class="quote">Düşünme şeklini beğeniyorum.</p>
+<p class="note">Olaylara bakış açın ve düşüncelerin gerçekten çok güzel.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Beşinci Sayfa</h2>
+<div style="font-size:75px">🧸</div>
+<p class="quote">Sen ilham verici bir kadınsın.</p>
+<p class="note">Kendin gibi olman bile çevrene ilham vermeye yetiyor.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Altıncı Sayfa</h2>
+<div style="font-size:75px">🧸🌸</div>
+<p class="quote">Girdiğin her odayı aydınlatan harika insanlardan biri gibisin.</p>
+<p class="note">Olduğun yere güzellik ve enerji katıyorsun.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Yedinci Sayfa</h2>
+<div style="font-size:75px">🧸</div>
+<p class="quote">Varlığın saygı uyandırıyor; diğerleri seni doğal olarak bir lider gibi görüyor.</p>
+<p class="note">Duruşunda insana güven veren bir taraf var.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Sekizinci Sayfa</h2>
+<div style="font-size:75px">🧸🌷</div>
+<p class="quote">Senin gibi bir kadına büyük saygım var.</p>
+<p class="note">Nefis, büyüleyici bir mizah anlayışın var. Beni güldürebilmen çok güzel.</p>
+</div>
+
+<div class="page">
+<div class="hearts">🤍 ♡ 🤍</div>
+<h2>Son Sayfa</h2>
+<div style="font-size:75px">🌷🧸</div>
+<p class="quote">Güzel kalbin kadar güzel günlerin olsun Ece.</p>
+<p class="note">Sevgiyle hazırlanmış küçük bir kitaplık... 🤍</p>
+</div>
+
+</div>
+</div>
+
+<div class="controls">
+<button onclick="previousPage()">⬅️</button>
+<span id="pageNumber">1 / 10</span>
+<button onclick="nextPage()">➡️</button>
+</div>
+<p style="text-align:center">Sayfayı parmağınla yana kaydırarak da çevirebilirsin 🤍</p>
+<footer>🤍 Ece'nin Kitaplığı 🤍</footer>
 </main>
 
 <script>
 function enter(){
- if(document.getElementById("password").value==="eceesma"){
-  document.getElementById("login").style.display="none";
-  document.getElementById("library").style.display="block";
-  hearts();
- }else{
-  document.getElementById("error").innerText="Şifre yanlış 🤍";
- }
+if(document.getElementById("password").value.toLowerCase()==="eceesma"){
+document.getElementById("login").style.display="none";
+document.getElementById("library").style.display="block";
+hearts();
+}else{
+document.getElementById("error").innerText="Şifre yanlış 🤍";
 }
-document.getElementById("password").addEventListener("keydown",e=>{
- if(e.key==="Enter")enter();
-});
+}
+document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
+
+let current=0;
+const pages=()=>document.querySelectorAll(".page");
+function update(){
+document.getElementById("pageNumber").innerText=(current+1)+" / "+pages().length;
+}
+function nextPage(){
+if(current>=pages().length-1)return;
+pages()[current].classList.add("flipped");
+current++;update();
+}
+function previousPage(){
+if(current<=0)return;
+current--;
+pages()[current].classList.remove("flipped");
+update();
+}
+let startX=0;
+document.getElementById("book").addEventListener("touchstart",e=>{
+startX=e.touches[0].clientX;
+},{passive:true});
+document.getElementById("book").addEventListener("touchend",e=>{
+let diff=e.changedTouches[0].clientX-startX;
+if(diff < -45)nextPage();
+if(diff > 45)previousPage();
+},{passive:true});
 
 function hearts(){
- for(let i=0;i<25;i++){
-  let h=document.createElement("div");
-  h.innerHTML="🤍";
-  h.style.position="fixed";
-  h.style.left=Math.random()*100+"%";
-  h.style.bottom="-30px";
-  h.style.fontSize="25px";
-  h.style.zIndex="999";
-  h.style.transition="transform 5s linear,opacity 5s";
-  document.body.appendChild(h);
-  setTimeout(()=>{h.style.transform="translateY(-100vh)";h.style.opacity="0"},50);
-  setTimeout(()=>h.remove(),5500);
- }
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart-float";
+h.innerText="🤍";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(18+Math.random()*20)+"px";
+h.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
 }
 
-let audio;
+let audio=null,timer=null,playing=false,step=0;
+const notes=[523,659,784,659,587,698,784,698,523,587,659,587];
 function music(){
- if(!audio){
-  audio=new(window.AudioContext||window.webkitAudioContext)();
- }
- audio.resume();
- const notes=[523,659,784,659,587,698,784,698];
- let i=0;
- if(window.musicTimer){clearInterval(window.musicTimer);window.musicTimer=null;return;}
- window.musicTimer=setInterval(()=>{
-  let osc=audio.createOscillator();
-  let gain=audio.createGain();
-  osc.frequency.value=notes[i++%notes.length];
-  osc.type="sine";
-  gain.gain.setValueAtTime(.07,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);
-  osc.connect(gain);gain.connect(audio.destination);
-  osc.start();osc.stop(audio.currentTime+.5);
- },550);
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+audio.resume();
+if(playing){clearInterval(timer);playing=false;return;}
+playing=true;
+timer=setInterval(()=>{
+let osc=audio.createOscillator(),gain=audio.createGain();
+osc.frequency.value=notes[step++%notes.length];
+osc.type="sine";
+gain.gain.setValueAtTime(.001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.06,audio.currentTime+.05);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.6);
+osc.connect(gain);gain.connect(audio.destination);
+osc.start();osc.stop(audio.currentTime+.65);
+},550);
 }
 </script>
-
 </body>
 </html>
