@@ -1,225 +1,255 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Küçük Bir Tanışma Hikâyesi ❤️</title>
+<title>Ece'nin Kitaplığı 🤍</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;min-height:100vh;display:flex;align-items:center;
-justify-content:center;font-family:Georgia,serif;
-background:linear-gradient(135deg,#f9dce5,#f7e9d8,#f5dce9);
-color:#784e5c;overflow:hidden;
+ margin:0;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#fff0f5,#f6dce8,#fff8f5);
+ color:#75465c;
 }
-.screen{width:100%;max-width:430px;padding:20px;text-align:center}
-#bookScreen{display:none}
-#login h1{font-size:32px}
+#login{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(135deg,#f9e4ed,#fff8f5);
+ position:relative;
+ overflow:hidden;
+}
+.flower{
+ position:absolute;
+ font-size:75px;
+ opacity:.3;
+}
+.f1{top:5%;left:5%}
+.f2{top:10%;right:5%}
+.f3{bottom:8%;left:8%}
+.f4{bottom:5%;right:8%}
+.card{
+ background:#fff9;
+ padding:35px 25px;
+ border-radius:25px;
+ text-align:center;
+ width:100%;
+ max-width:400px;
+ box-shadow:0 10px 35px #b47a9433;
+ position:relative;
+ z-index:1;
+}
+.card h1{color:#a65f7e}
 input{
-width:100%;padding:17px;border:2px solid #e8b6c7;
-border-radius:15px;background:#fffafc;text-align:center;
-font-size:21px;color:#784e5c;
+ width:100%;
+ padding:15px;
+ border:1px solid #d9a5b9;
+ border-radius:12px;
+ text-align:center;
+ font-size:18px;
 }
 button{
-border:0;padding:14px 30px;border-radius:25px;
-background:#d987a5;color:white;font-size:17px;margin-top:15px;
+ border:0;
+ padding:13px 22px;
+ border-radius:15px;
+ background:#bd7895;
+ color:white;
+ font-size:16px;
+ margin:10px;
+ cursor:pointer;
 }
-#error{color:#b64e68}
+#library{display:none;padding:20px;max-width:1000px;margin:auto}
+header{text-align:center;padding:25px 0}
+header h1{font-size:38px;color:#a65f7e}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:20px;
+}
 .book{
-height:510px;max-height:70vh;width:100%;
-position:relative;perspective:1500px;
-touch-action:pan-y;
+ background:#fffaf8;
+ border-radius:20px;
+ overflow:hidden;
+ box-shadow:0 8px 25px #9d647522;
+ text-align:center;
 }
-.page{
-position:absolute;inset:0;padding:25px 20px;
-border-radius:5px 18px 18px 5px;
-background:linear-gradient(100deg,#f8e8d4,#fff9ed 12%,#fffaf0);
-box-shadow:5px 8px 22px #a56e7540;
-border-left:7px solid #e8d4b9;
-display:flex;flex-direction:column;
-justify-content:center;align-items:center;
-opacity:0;pointer-events:none;
-transform:rotateY(-90deg);
-transform-origin:left center;
-transition:transform .55s ease,opacity .4s;
+.book img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
 }
-.page.active{
-opacity:1;pointer-events:auto;
-transform:rotateY(0);
-z-index:2;
-}
-.page h2{font-size:27px;line-height:1.4;color:#a65d79}
-.page p{font-size:18px;line-height:1.7}
-.bear{font-size:75px;margin:10px}
-.heart{font-size:27px;margin:8px}
-.small{font-size:13px!important;color:#bd8b9a}
-.last h2{font-size:35px;color:#c75e83}
-.last .bear{font-size:85px}
-.hint{font-size:14px;margin-top:20px}
-.counter{font-size:14px;margin-top:10px;color:#a77a88}
+.page{padding:20px}
+.quote{font-size:22px;line-height:1.5}
+.note{color:#a47a8b;line-height:1.6}
+.heart{font-size:30px;color:#d58ba6}
+footer{text-align:center;padding:35px}
 </style>
 </head>
+
 <body>
 
-<div class="screen" id="login">
-<div style="font-size:75px">🧸💕</div>
-<h1>Küçük Bir Hikâye...</h1>
-<p>Senin için küçük bir sürpriz hazırladım. ❤️</p>
-<input id="password" type="password" placeholder="Şifreyi gir...">
-<br>
-<button onclick="enterBook()">Kitabı Aç ❤️</button>
-<p id="error"></p>
-<p class="small">Sadece sana özel küçük bir hikâye...</p>
-</div>
+<section id="login">
+ <div class="flower f1">🌸</div>
+ <div class="flower f2">⚜️</div>
+ <div class="flower f3">🌷</div>
+ <div class="flower f4">🌸</div>
 
-<div class="screen" id="bookScreen">
-<h2 style="font-size:23px">🧸 Küçük Bir Tanışma Hikâyesi 🧸</h2>
+ <div class="card">
+  <div style="font-size:45px">🤍🌷🤍</div>
+  <h1>Sana küçük bir kitaplık...</h1>
+  <p>Bu kitapların her sayfasında sana özel güzel sözler var.</p>
+  <input id="password" type="password" placeholder="Şifreni gir">
+  <br>
+  <button onclick="enter()">Kitaplığı aç ♡</button>
+  <p id="error"></p>
+ </div>
+</section>
 
-<div class="book" id="book">
+<main id="library">
+<header>
+ <h1>Ece'nin Kitaplığı 🤍</h1>
+ <p>Her kitapta sana ait güzel bir söz saklı...</p>
+ <button onclick="music()">♫ Müziği başlat</button>
+ <button onclick="hearts()">🤍 Kalp yağmuru</button>
+</header>
 
-<div class="page active">
-<div class="bear">🧸🌸</div>
-<h2>1. Her şey bir tanışmayla başladı...</h2>
-<p>Bazen hayatımıza biri girer ve küçücük bir tanışma bile güzel bir hikâyenin başlangıcı olabilir.</p>
-<div class="heart">💕🌷💕</div>
-<p class="small">Bu hikâyenin ilk sayfası...</p>
-</div>
+<div class="grid">
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçekler">
 <div class="page">
-<div class="bear">🐻💗</div>
-<h2>2. Güzel bir tesadüf</h2>
-<p>Daha dün tanıştık ama seninle tanışmış olmak bile yüzümde küçük bir tebessüm oluşturdu.</p>
-<div class="heart">🌸💗🌸</div>
-<p class="small">Belki de güzel tesadüfler vardır.</p>
-</div>
+<div class="heart">♡</div>
+<h2>Birinci Kitap</h2>
+<p class="quote">"Gülüşün çok sıcak ve samimi."</p>
+<p class="note">Gülüşün, insanın içini ısıtan en güzel şeylerden biri.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Pembe çiçekler">
 <div class="page">
-<div class="bear">🧸🌷</div>
-<h2>3. Biraz daha tanımak...</h2>
-<p>Hakkında henüz çok şey bilmiyorum ama seni tanımak, sohbet etmek ve güzel anılar biriktirmek isterim.</p>
-<div class="heart">💕</div>
-<p class="small">Her güzel şey küçük bir adımla başlar.</p>
-</div>
+<div class="heart">♡</div>
+<h2>İkinci Kitap</h2>
+<p class="quote">"Sen şimdiye kadar tanıştığım en büyüleyici kadınlardan birisin."</p>
+<p class="note">Sende insanın kolay kolay unutamayacağı özel bir şey var.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=600" alt="Doğa">
 <div class="page">
-<div class="bear">🐻🎀</div>
-<h2>4. Küçük bir not</h2>
-<p>Umarım bu sayfaları okurken yüzünde küçük de olsa bir gülümseme oluşmuştur. Çünkü bu kitabı hazırlarken ben gülümsedim. ❤️</p>
-<div class="heart">🌸🧸🌸</div>
-</div>
+<div class="heart">♡</div>
+<h2>Üçüncü Kitap</h2>
+<p class="quote">"Kimse sana canlı, büyüleyici gözlerin olduğunu söyledi mi?"</p>
+<p class="note">Gözlerin gerçekten çok etkileyici.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçek">
 <div class="page">
-<div class="bear">🧸🌹</div>
-<h2>5. Gülümsemen</h2>
-<p>Belki farkında değilsin ama bazen bir insanın gülümsemesi, günün en güzel anı olabilir.</p>
-<div class="heart">💗🌷💗</div>
-<p class="small">Umarım hep gülümsersin.</p>
-</div>
+<div class="heart">♡</div>
+<h2>Dördüncü Kitap</h2>
+<p class="quote">"Düşünme şeklini beğeniyorum."</p>
+<p class="note">Olaylara bakış açın gerçekten çok güzel.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Çiçekler">
 <div class="page">
-<div class="bear">🐻💕</div>
-<h2>6. Küçük bir itiraf</h2>
-<p>Aslında bu kitabı hazırlamamın sebebi sana sıradan bir merhaba demek istememem. Biraz farklı, biraz tatlı olsun istedim.</p>
-<div class="heart">🥹❤️</div>
-</div>
+<div class="heart">♡</div>
+<h2>Beşinci Kitap</h2>
+<p class="quote">"Sen ilham verici bir kadınsın."</p>
+<p class="note">Kendin gibi olman bile çevrene ilham vermeye yetiyor.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Çiçekler">
 <div class="page">
-<div class="bear">🧸🌈</div>
-<h2>7. Güzel anılar</h2>
-<p>Belki ileride birlikte güleceğimiz, konuşacağımız ve hatırladığımızda mutlu olacağımız güzel anılarımız olur.</p>
-<div class="heart">🌷💕🌷</div>
-<p class="small">Kim bilir, belki de...</p>
-</div>
+<div class="heart">♡</div>
+<h2>Altıncı Kitap</h2>
+<p class="quote">"Girdiğin her odayı aydınlatan harika insanlardan biri gibisin."</p>
+<p class="note">Olduğun yere güzellik ve enerji katıyorsun.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=600" alt="Doğa">
 <div class="page">
-<div class="bear">🐻💌</div>
-<h2>8. Sana küçük bir mektup</h2>
-<p>Bu kadar kısa sürede seni tanıdığımı söyleyemem. Ama seni tanımak için bir fırsatım olmasını gerçekten isterim.</p>
-<div class="heart">💗🧸💗</div>
-</div>
+<div class="heart">♡</div>
+<h2>Yedinci Kitap</h2>
+<p class="quote">"Varlığın saygı uyandırıyor, diğerleri seni doğal olarak bir lider gibi görüyor."</p>
+<p class="note">Duruşunda güven veren bir taraf var.</p>
+</div></div>
 
+<div class="book">
+<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Pembe çiçek">
 <div class="page">
-<div class="bear">🧸🥺</div>
-<h2>9. Bir dileğim var...</h2>
-<p>Umarım bu küçük sürpriz hoşuna gitmiştir. Belki bu hikâyenin devamını birlikte yazarız. Hiç acele etmeden, güzelce tanışarak...</p>
-<div class="heart">💕🌸💕</div>
-<p class="small">Son bir sayfa kaldı...</p>
-</div>
-
-<div class="page last">
-<div class="bear">🧸🥺💕</div>
-<h2>10. Telefon numaranı verir misin?</h2>
-<div class="heart">💗🌷💗</div>
-<p>Seni biraz daha tanımak ve seninle konuşmak gerçekten çok isterim.</p>
-<div class="bear">🐻❤️</div>
-<p class="small">Eğer sen de istersen... ❤️</p>
-</div>
+<div class="heart">♡</div>
+<h2>Sekizinci Kitap</h2>
+<p class="quote">"Senin gibi bir kadına büyük saygım var."</p>
+<p class="note">Nefis, büyüleyici bir mizah anlayışın var. Beni güldürebilmen çok güzel.</p>
+</div></div>
 
 </div>
 
-<div class="hint">👆 Sayfayı parmağınla yana kaydırarak çevir.</div>
-<div class="counter" id="counter">1 / 10</div>
-</div>
+<footer>
+<h2>🤍 Ece 🤍</h2>
+<p>Güzel kalbin kadar güzel günlerin olsun.</p>
+</footer>
+</main>
 
 <script>
-const password=document.getElementById("password");
-
-function enterBook(){
-if(password.value.trim().toLocaleLowerCase("tr-TR")==="27aralık"){
-document.getElementById("login").style.display="none";
-document.getElementById("bookScreen").style.display="block";
-}else{
-document.getElementById("error").textContent="Şifre yanlış, tekrar dene ❤️";
+function enter(){
+ if(document.getElementById("password").value==="eceesma"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("library").style.display="block";
+  hearts();
+ }else{
+  document.getElementById("error").innerText="Şifre yanlış 🤍";
+ }
 }
-}
-
-password.addEventListener("keydown",e=>{
-if(e.key==="Enter")enterBook();
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")enter();
 });
 
-const pages=document.querySelectorAll(".page");
-const book=document.getElementById("book");
-let current=0;
-let startX=0;
-let startY=0;
-
-function showPage(index){
-if(index<0||index>=pages.length)return;
-current=index;
-
-pages.forEach((page,i)=>{
-page.classList.toggle("active",i===current);
-});
-
-document.getElementById("counter").textContent=
-(current+1)+" / "+pages.length;
+function hearts(){
+ for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.innerHTML="🤍";
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"%";
+  h.style.bottom="-30px";
+  h.style.fontSize="25px";
+  h.style.zIndex="999";
+  h.style.transition="transform 5s linear,opacity 5s";
+  document.body.appendChild(h);
+  setTimeout(()=>{h.style.transform="translateY(-100vh)";h.style.opacity="0"},50);
+  setTimeout(()=>h.remove(),5500);
+ }
 }
 
-book.addEventListener("touchstart",e=>{
-startX=e.changedTouches[0].screenX;
-startY=e.changedTouches[0].screenY;
-},{passive:true});
-
-book.addEventListener("touchend",e=>{
-const diffX=e.changedTouches[0].screenX-startX;
-const diffY=e.changedTouches[0].screenY-startY;
-
-if(Math.abs(diffX)>45 && Math.abs(diffX)>Math.abs(diffY)){
-showPage(current+(diffX<0?1:-1));
+let audio;
+function music(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
+ audio.resume();
+ const notes=[523,659,784,659,587,698,784,698];
+ let i=0;
+ if(window.musicTimer){clearInterval(window.musicTimer);window.musicTimer=null;return;}
+ window.musicTimer=setInterval(()=>{
+  let osc=audio.createOscillator();
+  let gain=audio.createGain();
+  osc.frequency.value=notes[i++%notes.length];
+  osc.type="sine";
+  gain.gain.setValueAtTime(.07,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start();osc.stop(audio.currentTime+.5);
+ },550);
 }
-},{passive:true});
-
-let mouseStart=0;
-book.addEventListener("mousedown",e=>{
-mouseStart=e.clientX;
-});
-book.addEventListener("mouseup",e=>{
-const diff=e.clientX-mouseStart;
-if(Math.abs(diff)>60){
-showPage(current+(diff<0?1:-1));
-}
-});
 </script>
+
 </body>
 </html>
