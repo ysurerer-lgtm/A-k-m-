@@ -4,211 +4,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sana Sakladığım Mektuplar 🤍</title>
+<title>Buket | Yeniden Biz Olalım mı?</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- background:linear-gradient(145deg,#f8e8df,#ead0c5,#f8eee5);
- color:#805d54;font-family:Georgia,serif;
+ margin:0;background:#080808;color:white;
+ font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden;
 }
-#lock{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- padding:20px;
- background:linear-gradient(145deg,#f9e9e1,#e8c9be);
+.screen{
+ min-height:100vh;display:none;
+ padding:30px 18px;
+ align-items:center;justify-content:center;
+ flex-direction:column;
 }
-.lockcard{
- width:100%;max-width:380px;text-align:center;
- background:#fff8f0;padding:35px 23px;
- border:1px solid #d8b6a9;border-radius:18px;
- box-shadow:0 15px 45px #90675b30;
+.active{display:flex}
+h1{font-size:35px}
+p{line-height:1.9;color:#ddd;font-size:17px}
+.red{color:#ff263e}
+.panel{
+ width:100%;max-width:440px;
+ background:#151515;border:1px solid #a71932;
+ border-radius:20px;padding:25px;
+ box-shadow:0 0 25px #5b0719;
 }
-.lockicon{font-size:55px}
-h1{font-weight:normal;font-style:italic;font-size:29px}
-.lockcard p{line-height:1.8;color:#a17c71}
 input{
- width:100%;padding:15px;border:1px solid #d5b1a5;
- border-radius:30px;text-align:center;font-size:18px;
- letter-spacing:3px;background:#fffdf9;outline:none;
+ padding:15px;border-radius:25px;
+ border:1px solid #bd1029;
+ background:#171717;color:white;
+ text-align:center;font-size:17px;
 }
-button{cursor:pointer;font-family:inherit}
-.enter,.close{
- border:0;background:#b98176;color:white;
- padding:13px 28px;border-radius:30px;margin-top:17px;
+button{
+ border:0;border-radius:30px;
+ padding:15px 23px;font-size:16px;
+ margin:10px;cursor:pointer;
 }
-#error{color:#b45b5b;font-size:13px}
-#main{display:none;padding:22px 14px 45px}
-header{text-align:center;padding:20px 5px}
-header h1{font-size:33px;color:#956c62}
-header p{line-height:1.8}
-.flowers{text-align:center;font-size:24px;margin:12px}
-.instruction{
- max-width:450px;margin:15px auto 28px;
- padding:18px;text-align:center;line-height:1.9;
- background:#fff8f0bd;border:1px solid #e3c7bc;
- border-radius:13px;
-}
-.envelopes{
- max-width:650px;margin:auto;
- display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
-}
+.primary{background:#bd1029;color:white}
+.secondary{background:white;color:#111}
 .envelope{
- height:155px;position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
- cursor:pointer;border:1px solid #d5aaa0;
- border-radius:5px;
- background:linear-gradient(145deg,#f9ddd4,#e9bfb6);
- box-shadow:0 7px 14px #946b5925;
- transition:.3s;
+ background:#f5eeee;color:#111;
+ padding:22px;margin:12px;
+ width:90%;max-width:350px;
+ border-radius:10px;cursor:pointer;
 }
-.envelope:nth-child(3n){background:linear-gradient(145deg,#fff0dc,#e8d4b7)}
-.envelope:nth-child(4n){background:linear-gradient(145deg,#f3dedb,#e6bdb8)}
-.envelope:after{
- content:"";position:absolute;bottom:0;left:0;right:0;
- height:0;border-left:calc(50% - 1px) solid transparent;
- border-right:calc(50% - 1px) solid transparent;
- border-bottom:78px solid #e6b8b0;
+.note{
+ display:none;background:white;color:#222;
+ padding:22px;border-radius:12px;
+ max-width:350px;line-height:1.9;
+ margin:10px;
 }
-.envelope:nth-child(3n):after{border-bottom-color:#e4d0b1}
-.seal{
- z-index:2;width:39px;height:39px;border-radius:50%;
- background:radial-gradient(circle,#c98b7e,#a96359);
- display:grid;place-items:center;color:#fff;font-size:19px;
- box-shadow:0 2px 6px #76504455;
+.small{font-size:12px;color:#999}
+.heart{
+ position:fixed;color:#e51b35;
+ animation:fall 8s linear infinite;
+ pointer-events:none;z-index:-1;
 }
-.envlabel{position:absolute;top:15px;z-index:3;font-size:13px;font-style:italic}
-.smallflower{position:absolute;right:10px;top:8px;z-index:3}
-.envelope:hover{transform:translateY(-4px) rotate(-1deg)}
-.envelope.opened{filter:saturate(.7)}
-footer{text-align:center;padding:30px 10px;line-height:1.8;font-style:italic}
-#modal{
- display:none;position:fixed;inset:0;z-index:20;
- background:#38251fd9;align-items:center;justify-content:center;padding:20px;
+@keyframes fall{
+ from{transform:translateY(-10vh);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(110vh);opacity:0}
 }
-.letter{
- width:100%;max-width:430px;max-height:85vh;overflow:auto;
- padding:32px 24px;text-align:center;
- background:linear-gradient(145deg,#fff9e9,#f7e9d3);
- border:1px solid #d7b99b;box-shadow:0 15px 60px #0005;
-}
-.letter h2{font-size:27px;font-weight:normal;font-style:italic}
-.letter p{font-size:17px;line-height:2;white-space:pre-line}
-.close{margin-top:15px}
-@media(max-width:370px){.envelope{height:135px}}
 </style>
 </head>
 <body>
 
-<div id="lock">
- <div class="lockcard">
-  <div class="lockicon">💌</div>
-  <h1>Sana Sakladığım Mektuplar</h1>
-  <p>Bu küçük dünyanın kapısını açmak için<br>bir kelime gerekiyor...</p>
-  <input id="password" type="password" placeholder="Gizli kelime">
-  <br>
-  <button class="enter" onclick="unlock()">Mektupları Aç 🤍</button>
-  <p id="error"></p>
-  <div class="flowers">🌷 🤍 🌷</div>
- </div>
+<section class="screen active" id="login">
+<h1>🖤 <span class="red">Buket</span> 🤍</h1>
+<p>Sana anlatmak istediğim bir hikâye var...</p>
+<div class="panel">
+<h2>Özel Giriş</h2>
+<p>Bu küçük dünyanın şifresini biliyor musun?</p>
+<input id="password" type="password" placeholder="Şifre">
+<br>
+<button class="primary" onclick="login()">Kapıyı Aç ❤️</button>
+<p id="error" class="small"></p>
+</div>
+</section>
+
+<section class="screen" id="welcome">
+<h1 class="red">Buket...</h1>
+<p>Sana söylemek istediğim birkaç şey var.<br>
+Bunları belki yüzüne söyleyemedim.</p>
+<button class="primary" onclick="go('letters')">Başlayalım ❤️</button>
+</section>
+
+<section class="screen" id="letters">
+<h1>💌 Sana Mektuplarım</h1>
+<p>Her zarfın içinde farklı bir düşüncem var.</p>
+
+<div class="envelope" onclick="openNote(1)">💌 Birinci Mektup</div>
+<div class="note" id="note1">
+Buket, bazı insanlar hayatımızda güzel izler bırakıyor. Ben de seninle yeniden güzel anılar oluşturmak istiyorum.
 </div>
 
-<div id="main">
- <header>
-  <div class="flowers">🌸 🕊️ 🌸</div>
-  <h1>Sana Sakladığım Mektuplar</h1>
-  <p id="welcome"></p>
-  <p>Bazen küçük bir not bile<br>insanın yüzünde güzel bir gülümseme bırakır...</p>
- </header>
-
- <div class="instruction">
-  <div style="font-size:28px">🗝️</div>
-  <b>Senin için birkaç küçük not sakladım...</b><br>
-  Her zarfın içinde farklı bir mesaj var.<br>
-  Birini seç ve içindeki sürprizi keşfet. 🤍
- </div>
-
- <div class="envelopes" id="envelopes"></div>
-
- <footer>
-  Her güzel tanışma, küçük bir merakla başlar. ♡
-  <div class="flowers">🌹 🤍 🌹</div>
- </footer>
+<div class="envelope" onclick="openNote(2)">💌 İkinci Mektup</div>
+<div class="note" id="note2">
+Her şeyin mükemmel olacağını söyleyemem. Ama yeniden birbirimizi tanımaya ve anlamaya çalışmak isterim.
 </div>
 
-<div id="modal" onclick="closeOutside(event)">
- <div class="letter">
-  <div style="font-size:30px">✉️</div>
-  <h2 id="letterTitle"></h2>
-  <p id="letterText"></p>
-  <div style="font-size:24px">🌷 🤍 🌷</div>
-  <button class="close" onclick="closeLetter()">Mektubu Kapat</button>
- </div>
+<div class="envelope" onclick="openNote(3)">💌 Üçüncü Mektup</div>
+<div class="note" id="note3">
+Seni yeniden hayatımda görmek istiyorum. Birbirimize yeniden güzel bir başlangıç yapma fırsatı verebiliriz.
 </div>
+
+<div class="envelope" onclick="openNote(4)">💌 Dördüncü Mektup</div>
+<div class="note" id="note4">
+Belki geçmişte her şey istediğimiz gibi olmadı. Ama gelecekte neler olabileceğini birlikte görebiliriz.
+</div>
+
+<div class="envelope" onclick="openNote(5)">💌 Beşinci Mektup</div>
+<div class="note" id="note5">
+Senden hemen bir cevap beklemiyorum. Sadece içimden geçenleri bilmeni istedim.
+</div>
+
+<button class="primary" onclick="go('story')">Devam Et 🤍</button>
+</section>
+
+<section class="screen" id="story">
+<h1 class="red">Belki Yeniden...</h1>
+<div class="panel">
+<p>Geçmişi değiştiremeyiz.</p>
+<p>Ama belki gelecekte daha güzel şeyler yaşayabiliriz.</p>
+<p>Yeniden konuşmak, gülmek ve birbirimizi anlamak isterim.</p>
+<h2 class="red">Belki bu kez daha güzel olur...</h2>
+</div>
+<button class="primary" onclick="go('final')">Son Bir Şey Var ❤️</button>
+</section>
+
+<section class="screen" id="final">
+<h1>🖤 Buket 🤍</h1>
+<h1 class="red">Yeniden Biz Olalım mı?</h1>
+<p>Ben seninle yeniden bir şeyler yaşamak istiyorum.</p>
+<p>Sen de yeniden denemek ister misin?</p>
+
+<button class="primary" onclick="answer('yes')">
+Evet, yeniden deneyelim ❤️
+</button>
+
+<button class="secondary" onclick="answer('time')">
+Biraz zamana ihtiyacım var 🤍
+</button>
+
+<p id="result"></p>
+<p class="small">Ne karar verirsen ver, dürüstçe söylemen yeterli.</p>
+</section>
 
 <script>
-const notes=[
-["Küçük Bir Gülümseme","Umarım bu mektubu okurken yüzünde küçük de olsa bir gülümseme oluşur. Çünkü bazen birinin gülümsemesine sebep olmak bile güzeldir. 🤍"],
-["Güzel Bir Tesadüf","Bazen yeni tanıdığın biriyle konuşmak bile gününün en güzel kısmı olabilir. Belki de bazı tesadüfler güzeldir."],
-["Bir Merak Konusu","Acaba bu mektuplardan hangisini daha çok beğeneceksin? Aslında hepsinin küçük bir amacı var: Sana güzel bir an yaşatmak."],
-["Sana Küçük Bir Not","Gülüşünü henüz ne kadar tanıyorum bilmiyorum ama umarım daha çok görme fırsatım olur. 🌸"],
-["Biraz Gizem","Belki de henüz birbirimiz hakkında keşfedeceğimiz çok güzel şeyler vardır. Her şeyi zaman gösterecek."],
-["Bugünlük Bir Dilek","Bugünün güzel geçsin. Umarım yüzünü güldüren şeyler hep karşına çıkar. Kendine iyi bak. 🤍"],
-["Küçük Bir İtiraf","Seninle konuşmak hoşuma gidiyor. Bunu söylemek istedim. Bazen güzel şeyleri söylemek için büyük sebeplere gerek yok."],
-["Bir Soru","Sence iki insanın birbirini tanıması güzel bir tesadüfle mi başlar, yoksa küçük bir merakla mı?"],
-["Bir Gülümseme Daha","Bu mektubu açtıysan küçük görevim başarılı olmuş demektir: Sana bir kez daha gülümsetmek. 😊"],
-["Son Mektup","Her şeyi zamana bırakalım. Bazen en güzel hikâyeler acele etmeden başlar. Belki de en güzeli, birbirimizi yavaş yavaş tanımaktır. 🤍"]
-];
+// SMS SERVİSİ AYARLARI
+// Bu adres, kendi güvenli sunucunun SMS bildirim uç noktasıdır.
+// Sunucu kurulmadan SMS gönderimi gerçekleşmez.
+const SMS_ENDPOINT = "";
 
-const welcomes=[
-"Bugün senin için başka bir küçük sürpriz var... 🤍",
-"Tekrar hoş geldin. Bakalım bugün hangi mektubu seçeceksin? 🌷",
-"Yeniden burada olman güzel. Sana sakladığım notlar hâlâ burada. 💌",
-"Bugün de yüzünde küçük bir gülümseme olsun. 🤍"
-];
+function go(id){
+ document.querySelectorAll('.screen')
+ .forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
 
-function unlock(){
- const pass=document.getElementById("password").value;
- if(pass==="2011"){
-  document.getElementById("lock").style.display="none";
-  document.getElementById("main").style.display="block";
-  document.getElementById("welcome").textContent=
-  welcomes[Math.floor(Math.random()*welcomes.length)];
+function login(){
+ const value=document.getElementById('password').value.trim();
+ if(value.toLocaleLowerCase('tr-TR')==='veriyim mi'){
+  go('welcome');
  }else{
-  document.getElementById("error").textContent="Bu kelime doğru değil, tekrar dene. 🤍";
+  document.getElementById('error').innerText='Şifre yanlış 🤍';
  }
 }
-document.getElementById("password").addEventListener("keydown",e=>{
- if(e.key==="Enter")unlock();
-});
 
-const container=document.getElementById("envelopes");
-notes.forEach((note,i)=>{
- const env=document.createElement("div");
- env.className="envelope";
- env.innerHTML=`
- <span class="envlabel">Mektup ${i+1}</span>
- <span class="smallflower">🌸</span>
- <span class="seal">♡</span>`;
- env.onclick=()=>openLetter(i,env);
- container.appendChild(env);
-});
+function openNote(n){
+ const el=document.getElementById('note'+n);
+ el.style.display=el.style.display==='block'?'none':'block';
+}
 
-function openLetter(i,env){
- document.getElementById("letterTitle").textContent=notes[i][0];
- document.getElementById("letterText").textContent=notes[i][1];
- document.getElementById("modal").style.display="flex";
- env.classList.add("opened");
+async function answer(choice){
+ const messages={
+  yes:'Evet, yeniden deneyelim ❤️',
+  time:'Biraz zamana ihtiyacım var 🤍'
+ };
+
+ const result=document.getElementById('result');
+ result.innerText='Cevabın: '+messages[choice];
+
+ if(!SMS_ENDPOINT){
+  result.innerText +=
+   ' SMS bildirimi henüz kurulmadı.';
+  return;
+ }
+
+ try{
+  const response=await fetch(SMS_ENDPOINT,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({choice:choice})
+  });
+
+  if(!response.ok) throw new Error('Bildirim gönderilemedi');
+
+  result.innerText += ' Bildirim gönderildi.';
+ }catch(error){
+  result.innerText += ' Bildirim gönderilemedi.';
+ }
 }
-function closeLetter(){
- document.getElementById("modal").style.display="none";
+
+for(let i=0;i<20;i++){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerText='♥';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*8+'s';
+ h.style.fontSize=(12+Math.random()*20)+'px';
+ document.body.appendChild(h);
 }
-function closeOutside(e){
- if(e.target.id==="modal")closeLetter();
-}
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeLetter();
-});
 </script>
 </body>
 </html>
