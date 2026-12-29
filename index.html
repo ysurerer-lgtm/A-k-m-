@@ -4,344 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 Küçük Sebep 🤍</title>
+<title>100 Yıldız ✨</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Georgia,serif;
- background:linear-gradient(145deg,#fff5ed,#f5e4e5,#eadde8);
- color:#684c52;
- text-align:center;
- min-height:100vh;
- overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-header{padding:45px 15px 20px}
-h1{font-size:35px;margin:5px;color:#a56c79}
-.subtitle{font-size:15px;line-height:1.8}
-.intro{
- max-width:650px;
- margin:15px auto 25px;
- padding:22px;
- background:#ffffffa8;
- border:1px solid #fff;
- border-radius:20px;
- line-height:1.8;
- box-shadow:0 5px 25px #b78b9b20;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 100%, #24386b 0%, transparent 55%),
+    linear-gradient(160deg,#020617,#0b1534,#101d42);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
 }
-.counter{
- display:inline-block;
- padding:10px 20px;
- background:#fff;
- border-radius:30px;
- margin-bottom:20px;
- font-size:14px;
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(2px 2px at 40% 70%, white, transparent),
+    radial-gradient(2px 2px at 85% 80%, white, transparent),
+    radial-gradient(2px 2px at 10% 90%, white, transparent);
+  background-size: 170px 170px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
- gap:17px;
- max-width:850px;
- padding:15px;
- margin:auto;
+
+header {
+  position: relative;
+  z-index: 1;
+  padding: 32px 15px 15px;
 }
-.jar{
- border:0;
- background:transparent;
- cursor:pointer;
- color:#85616b;
- transition:.3s;
- padding:5px;
+
+h1 {
+  color: #ffe6a6;
+  font-size: 32px;
+  text-shadow: 0 0 18px #ffd36d;
+  margin-bottom: 10px;
 }
-.jar:hover{transform:translateY(-7px) scale(1.05)}
-.jar-shape{
- position:relative;
- width:65px;
- height:75px;
- margin:0 auto 8px;
- border:2px solid #ffffffd9;
- border-radius:13px 13px 17px 17px;
- background:linear-gradient(110deg,#ffffffa8,#e8b9c65c,#ffffff9c);
- box-shadow:inset 5px 0 10px #fff9,0 5px 15px #a77c8c35;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:25px;
+
+.subtitle {
+  color: #cbd6f5;
+  font-size: 14px;
+  line-height: 1.6;
 }
-.jar-shape:before{
- content:"";
- position:absolute;
- top:-8px;
- left:8px;
- width:45px;
- height:9px;
- border-radius:4px;
- background:#d8b8a8;
- border:1px solid #fff;
+
+.counter {
+  display: inline-block;
+  padding: 10px 22px;
+  margin-top: 15px;
+  border: 1px solid #d9bb79;
+  border-radius: 30px;
+  color: #ffe5a6;
+  font-size: 14px;
 }
-.jar-number{
- position:absolute;
- bottom:6px;
- right:5px;
- font-family:Arial;
- font-size:10px;
- color:#926b77;
+
+.sky {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  margin: 15px auto 45px;
+  padding: 12px 18px 30px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px 8px;
 }
-.jar.opened .jar-shape{
- background:linear-gradient(130deg,#f9dce4,#fff,#e9c6d4);
- box-shadow:0 0 18px #e6a9bc;
+
+.star {
+  position: relative;
+  justify-self: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: #18203b;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  isolation: isolate;
+  animation: twinkle 2s infinite alternate;
+  transition: transform .25s;
 }
-.jar-name{font-size:13px}
-footer{padding:35px 15px;line-height:1.8}
-#modal{
- position:fixed;
- inset:0;
- background:#44323bc9;
- display:none;
- align-items:center;
- justify-content:center;
- padding:20px;
- z-index:10;
+
+.star::before {
+  content: "★";
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-items: center;
+  color: #ffe7a0;
+  font-size: 44px;
+  text-shadow:
+    0 0 5px white,
+    0 0 13px #ffd56b,
+    0 0 24px #ffcb55;
+  z-index: -1;
 }
-.paper{
- width:100%;
- max-width:390px;
- padding:35px 25px;
- background:linear-gradient(145deg,#fffaf2,#fff0f0);
- border-radius:8px 25px 8px 25px;
- box-shadow:0 15px 60px #0004;
- animation:appear .35s ease;
- position:relative;
+
+.star:active {
+  transform: scale(1.2);
 }
-@keyframes appear{
- from{transform:scale(.7) rotate(-5deg);opacity:0}
- to{transform:scale(1);opacity:1}
+
+.star.opened::before {
+  color: #83e8df;
+  text-shadow: 0 0 15px #4bffe0;
 }
-.paper .heart{font-size:35px}
-.paper h2{font-size:22px;color:#ae7885}
-.paper p{font-size:19px;line-height:1.9;color:#70535a}
-.paper button{
- border:0;
- border-radius:25px;
- padding:12px 23px;
- background:#c68c9b;
- color:white;
- font-size:14px;
- cursor:pointer;
- margin-top:12px;
+
+.star.opened {
+  color: #102b35;
 }
-.close{
- position:absolute;
- top:12px;
- right:16px;
- border:0;
- background:none;
- color:#9a737e;
- font-size:25px;
- cursor:pointer;
+
+@keyframes twinkle {
+  from { filter: brightness(.75); }
+  to { filter: brightness(1.3); }
 }
-.sparkle{
- position:fixed;
- top:-20px;
- pointer-events:none;
- animation:fall linear forwards;
- z-index:1;
+
+/* NOT PENCERESİ */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,.8);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg);opacity:0}
+
+.modal-content {
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  padding: 35px 24px;
+  border: 1px solid #e8ca86;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#17264d,#080e24);
+  box-shadow: 0 0 35px #e8c87855;
+  animation: appear .35s ease;
 }
-@media(max-width:400px){
- h1{font-size:29px}
- .grid{grid-template-columns:repeat(3,1fr);gap:12px}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bigstar {
+  color: #ffe7a0;
+  font-size: 55px;
+  text-shadow: 0 0 20px #ffdc7a;
+}
+
+.modal h2 {
+  color: #ffe5a0;
+  font-size: 22px;
+}
+
+#message {
+  color: #f8efd9;
+  font-size: 19px;
+  line-height: 1.8;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close {
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#ffe4a0,#d9ae57);
+  color: #17172b;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.final {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 30px 22px 70px;
+  color: #ffe6a0;
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+@media(max-width:380px) {
+  .sky {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 12px 3px;
+  }
+
+  .star {
+    width: 43px;
+    height: 43px;
+  }
+
+  .star::before {
+    font-size: 40px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div style="font-size:30px">🤍 ✨ 🤍</div>
-<h1>100 Küçük Sebep</h1>
-<div class="subtitle">Senin için sakladığım 100 küçük not...</div>
+  <h1>✦ 100 Yıldız ✦</h1>
+
+  <div class="subtitle">
+    Her yıldızda sana söylemek istediğim başka bir şey var...
+  </div>
+
+  <div class="counter">
+    Keşfedilen yıldızlar:
+    <span id="count">0</span> / 100
+  </div>
 </header>
 
-<div class="intro">
-Bazen bir insana ne kadar değer verdiğini anlatmak kolay değildir.
-Ben de sana bunu 100 küçük notla anlatmak istedim.
-Her kavanozda sana söylemek istediğim bir şey var.
-<br><b>Hangisini açarsan aç, içinde güzel bir şey bulacaksın. 🤍</b>
+<div class="sky" id="sky"></div>
+
+<div class="final" id="final">
+  <h1>🌙 100 Yıldız Tamamlandı</h1>
+
+  <p>
+    Aslında sana 100 farklı şey söylemek istedim.
+    Ama hepsini bir araya getirsem bile
+    seni tanımanın bende bıraktığı güzel hissi
+    anlatmaya yetmezdi.
+
+    <br><br>
+
+    Belki de en güzel yıldız,
+    bu siteyi açmana sebep olan kişidir. ❤️
+
+    <br><br>
+
+    İyi ki tanışmışız...
+  </p>
 </div>
 
-<div class="counter">
-Açtığın kavanoz: <b id="count">0</b> / 100
-</div>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="bigstar">★</div>
 
-<div class="grid" id="grid"></div>
+    <h2 id="number">Yıldız 1</h2>
 
-<footer>
-Her kavanoz küçük bir not, her not sana ayrılmış küçük bir düşünce. 🤍
-<br>İyi ki varsın.
-</footer>
+    <p id="message"></p>
 
-<div id="modal">
- <div class="paper">
-  <button class="close" onclick="closeModal()">×</button>
-  <div class="heart">🤍</div>
-  <h2 id="noteTitle">Sana küçük bir not</h2>
-  <p id="noteText"></p>
-  <button onclick="closeModal()">Notumu sakladım 🤍</button>
- </div>
+    <button class="close" onclick="closeModal()">
+      Yıldızlara dön ♡
+    </button>
+  </div>
 </div>
 
 <script>
+
 const notes = [
-"İyi ki hayatımda senin gibi biri var.",
-"Umarım bugün yüzünde güzel bir gülümseme vardır.",
-"Bazen küçük bir mesaj bile insanın gününü güzelleştirir. Sen de öylesin.",
-"Varlığın gerçekten güzel bir şey.",
-"Unutma, değerli olmak için bir şey başarmana gerek yok.",
-"Seninle yapılan sohbetlerin ayrı bir güzelliği var.",
-"Umarım hayat sana hep güzel sürprizler hazırlar.",
-"Bir insanın güzel kalpli olması çok kıymetli. Bunu unutma.",
-"Bugün kendine biraz daha iyi davran.",
-"İyi ki yollarımız kesişmiş.",
-"Senin de güzel şeyleri hak ettiğini bilmeni istiyorum.",
-"Bazen sadece var olmak bile yeterince güzeldir.",
-"Umarım hayallerinin peşinden gidecek cesareti hep bulursun.",
-"Güzel insanların hayatında güzel şeyler olsun isterim.",
-"Bir gün geriye baktığında mutlu olduğun anılar biriktirmiş ol.",
-"Senin için güzel şeyler dilemekten hiç vazgeçme.",
-"Her zaman kendin ol. Bu yeterince güzel.",
-"Umarım bugün beklemediğin kadar güzel geçer.",
-"İnsanların hayatında bıraktığı güzel izler önemlidir. Sen de öyle bir iz bırakıyorsun.",
-"Bu notu okurken biraz olsun mutlu olduysan ne güzel.",
-"Her şeyin mükemmel olmak zorunda olmadığını unutma.",
-"Kendine inanmak için bir sebep arıyorsan, işte bu not o sebep olsun.",
-"Seninle konuşmak bazen günün en güzel kısmı olabiliyor.",
-"Umarım karşına hep seni anlayan insanlar çıkar.",
-"Gülüşünü eksik etme. Dünyada güzel şeylere ihtiyaç var.",
-"Hayat bazen yorucu olabilir ama güzel günler de gelir.",
-"Birinin seni düşündüğünü bilmek güzeldir. Bugün seni düşündüm.",
-"Senin mutluluğun gerçekten önemli.",
-"Umarım hiçbir zaman kendinin değerini unutmazsın.",
-"Her yeni gün sana yeni bir güzellik getirsin.",
-"İyi ki tanımışım dediğim insanlardan birisin.",
-"Seninle ilgili güzel düşüncelerim var.",
-"Umarım bir gün bütün emeklerinin karşılığını alırsın.",
-"Her zaman güzel şeylere layıksın.",
-"Biraz dinlenmeyi ve kendine zaman ayırmayı unutma.",
-"Bu dünyada senin gibi insanların olması güzel.",
-"Umarım hayallerin gerçeğe dönüşür.",
-"Ne yaşarsan yaşa, güzel günlerin geleceğine inan.",
-"Bugün kendine bir iyilik yap ve gülümse.",
-"Seninle paylaşılan anlar benim için kıymetli.",
-"Her insanın ayrı bir hikâyesi var. Seninki de güzel olsun.",
-"Umarım bir gün bütün endişelerin yerini huzur alır.",
-"Senin gibi birini tanımak güzel bir tesadüf.",
-"İçinden geldiği gibi yaşa, başkalarının beklentileriyle kendini yorma.",
-"Hayatında hep güzel insanlar olsun.",
-"Bu küçük not sana kocaman bir iyi ki varsın demek için.",
-"Her zaman güzel haberler almanı dilerim.",
-"Umarım yüzünü güldüren sebepler hiç eksilmez.",
-"Sen olduğun halinle değerlisin.",
-"Bugün kendine biraz daha fazla değer ver.",
-"Senin için güzel bir gelecek diliyorum.",
-"Bir mesajın bile bazen ne kadar güzel hissettirdiğini biliyor musun?",
-"Umarım en güzel anıların henüz yaşanmamıştır.",
-"Hayatındaki küçük mutlulukları fark etmeyi unutma.",
-"Senin mutlu olmanı isteyen insanlar var.",
-"İyi ki bu notu okuyorsun. Çünkü bunu hak ediyorsun.",
-"Bir gün her şeyin yoluna girdiği o güzel günü yaşaman dileğiyle.",
-"Umarım hiçbir zaman umut etmeyi bırakmazsın.",
-"Güzel bir kalbin olduğunu bilmek güzel.",
-"Seninle tanışmak güzel bir anı olarak kalacak.",
-"Hayat sana hep güzel kapılar açsın.",
-"Biraz olsun iyi hissetmen için yazılmış bir not bu.",
-"Umarım kendini her zaman anlaşılmış hissedersin.",
-"Senin için söylenebilecek güzel şeyler hiç bitmez.",
-"Bugün de iyi ki varsın.",
-"Her şeyden önce kendini ihmal etme.",
-"Umarım bol bol güldüğün günler seni bekliyordur.",
-"İnsan bazen küçük şeylerle mutlu olur. Bu da onlardan biri olsun.",
-"Senin varlığın bazı günleri daha güzel yapıyor.",
-"Hayatındaki güzelliklerin farkına varmanı dilerim.",
-"Umarım kalbinden geçen güzel şeyler bir bir gerçekleşir.",
-"Bir gün bu notları hatırlayıp gülümsersin belki.",
-"Senin için ayrılmış bu küçük köşeyi unutma.",
-"İyi insanların kıymeti bilinmeli. Sen de kıymetlisin.",
-"Umarım kendini hiçbir zaman yalnız hissetmezsin.",
-"Bugün güzel bir şey olacakmış gibi düşün.",
-"Hayatında huzur, mutluluk ve bolca kahkaha olsun.",
-"Seninle konuşmak güzel bir alışkanlık oldu.",
-"Umarım her sabah yeni bir umutla uyanırsın.",
-"Bir insanı özel yapan şey küçük ayrıntılardır.",
-"Senin de hayatında hep güzel ayrıntılar olsun.",
-"Ne olursa olsun kendine inanmaya devam et.",
-"Bu notun tek amacı yüzünde küçük bir gülümseme oluşturmak.",
-"Umarım her zaman değer gördüğün yerde olursun.",
-"İyi ki bir yerlerde yollarımız kesişmiş.",
-"Senin için en güzel dileklerimi saklıyorum.",
-"Hayat bazen beklemediğin anda güzelleşir.",
-"Umarım bugün kendinle gurur duyacağın bir şey yaparsın.",
-"Senin mutluluğunu görmek güzel olurdu.",
-"Bu dünyada güzel şeylerin hâlâ var olduğunu hatırlatan insanlardansın.",
-"Her zaman güzel anılar biriktir.",
-"Umarım hayat sana hak ettiğin kadar güzel davranır.",
-"Bir insanın değerli olduğunu hatırlatmak bazen çok önemlidir. Sen değerlisin.",
-"Bu 100 notun her biri sana küçük bir tebessüm bırakmak için.",
-"İyi ki varsın. Bunu bilmeni istedim.",
-"Umarım bütün güzel dileklerin bir gün gerçek olur.",
-"Senin için her zaman güzel şeyler olsun.",
-"Bu kavanozların hepsi ayrı bir düşünce ama hepsinin ortak noktası sensin.",
-"Hayatında unutamayacağın kadar güzel günlerin olsun.",
-"Bu son not ama güzel dileklerimin sonu değil. İyi ki varsın. 🤍"
+"Sanırım seninle konuşmak günümün en sevdiğim kısmı.",
+"Sana yazmak için bazen gereksiz yere bahane arıyorum. 🙃",
+"Bir bildirim geliyor, sen olma ihtimali bile mutlu ediyor.",
+"Acaba sen de benimle konuşurken gülümsüyor musun?",
+"Biraz fazla tatlı olduğunu söyleyen oldu mu?",
+"Seninle konuşurken zaman biraz hızlı geçiyor.",
+"Galiba seni tanımak hoşuma gidiyor.",
+"Şu an bir gülümseme borçlusun bana.",
+"Mesajını beklediğimi söylemeyeceğim... ama bekliyorum.",
+"Seninle sohbetin sonu pek gelsin istemiyorum.",
+"Bence sen biraz tehlikelisin, insanı kendine alıştırıyorsun.",
+"Bir gün kahve eşliğinde uzun uzun konuşsak güzel olmaz mı?",
+"Sen yazınca yüzümde oluşan gülümsemeyi görsen...",
+"İtiraf edeyim, seni merak ediyorum.",
+"Seninle ilgili öğrenmek istediğim çok şey var.",
+"Acaba gerçek hayatta da bu kadar tatlı mısın?",
+"Biraz daha konuşsak hiç fena olmaz.",
+"Galiba telefonumu kontrol etme sebebim değişti.",
+"Seninle konuşmak güzel bir tesadüf oldu.",
+"Bence bu tanışıklığın devamı gelmeli.",
+"Şu an aklımdan geçenleri bilsen gülümserdin.",
+"Sana bir şey söyleyeceğim ama biraz utanıyorum.",
+"İnsan bazı mesajları tekrar tekrar okumak ister ya...",
+"Senin mesajların biraz öyle.",
+"Biraz merak, biraz heyecan... Sanırım sebebi sensin.",
+"Seninle tanışmak hoşuma gitti, hem de bayağı.",
+"Acaba bir gün beraber gün batımını izler miyiz?",
+"Sana karşı küçük bir sempatim var galiba.",
+"Seninle konuşmak için saat fark etmez gibi.",
+"Biraz daha tanısam seni, güzel olur.",
+"Senin gülüşünü merak ettim şimdi.",
+"İyi ki bir şekilde konuşmaya başlamışız.",
+"Seninle sohbet ederken başka şeyleri unutuyorum.",
+"Bir mesajınla bütün modum değişebilir.",
+"Bu yıldızı açan kişi biraz aklımı karıştırıyor.",
+"Sana iltifat etmek için fırsat kolluyorum.",
+"Seninle bir gün uzun uzun yürümek güzel olurdu.",
+"Biraz utangaç olabilirim ama seni merak ediyorum.",
+"Seninle konuşmak hiç sıkıcı değil.",
+"Acaba şu an sen de bu notları okurken gülümsüyor musun?",
+"Benim favori bildirimim belli oldu galiba.",
+"Biraz daha yakınlaşsak nasıl olur acaba?",
+"Seninle güzel şeyler yaşayabileceğimizi düşünüyorum.",
+"Bu kadar güzel sohbet etmek tesadüf mü?",
+"Seninle konuşmak için bahaneye ihtiyacım yok aslında.",
+"Yine de bazen bahane buluyorum. 🙈",
+"Bir gün karşılıklı oturup gözlerinin içine bakarak konuşmak isterim.",
+"Senin enerjinde hoşuma giden bir şey var.",
+"Galiba seni tanımaya devam etmek istiyorum.",
+"Bu yıldız sana küçük bir iltifat getirdi.",
+"Bugün de aklıma geldin, haberin olsun.",
+"Seninle konuşmaya başlayınca saatleri unutuyorum.",
+"Biraz daha gülümse, sana yakışıyor.",
+"Acaba ilk buluşmamız nasıl olurdu?",
+"Seninle bir plan yapmak güzel fikir gibi.",
+"Biraz şanslı hissediyorum, çünkü seninle tanıştım.",
+"Sana yazarken ne yazacağımı bazen unutuyorum.",
+"Sanırım sebebi biraz heyecan.",
+"Seninle konuşmanın ayrı bir keyfi var.",
+"Bir gün beraber yıldızları izlesek?",
+"Bu gökyüzünde en çok hangi yıldızı sevdiğimi tahmin et.",
+"Cevap sensin demeyeceğim... şimdilik. 😉",
+"Seninle konuşurken zamanın yavaşlamasını isterdim.",
+"Biraz fazla merak uyandırıyorsun.",
+"Acaba sen de benim kadar heyecanlanıyor musun?",
+"Seninle daha çok gülmek isterim.",
+"Mesajlarını görünce istemsizce gülümsüyorum.",
+"Bir gün sana bu notları neden hazırladığımı anlatırım.",
+"Seninle tanışmak güzel bir başlangıç olabilir.",
+"Biraz tatlı, biraz gizemli... tam merak edilecek biri.",
+"Bugün sana güzel bir şey söylemek istedim.",
+"Seninle konuşmak alışkanlık olursa şikâyet etmem.",
+"Şu an sana bir gülümseme gönderiyorum.",
+"Belki de en güzel sohbetler daha başlamamıştır.",
+"Bir gün beraber bir anı biriktirelim mi?",
+"Seninle konuşacak konu bulmak hiç zor değil.",
+"Biraz daha seni tanımak istiyorum.",
+"Senin yanında nasıl davranacağımı merak ediyorum.",
+"İtiraf edeyim, bazen ne yazacağını bekliyorum.",
+"Biraz heyecanlı bir tanışıklığımız var sanki.",
+"Seninle bir akşam yürüyüşü kulağa güzel geliyor.",
+"Bu yıldızın mesajı: Gülümse, çok yakışıyor.",
+"Seninle konuşunca gün biraz daha güzel oluyor.",
+"Biraz daha sohbet, biraz daha sen...",
+"Seninle ilgili merak ettiğim şeylerin listesi uzun.",
+"Acaba bir gün aynı şarkıyı dinler miyiz?",
+"Birlikte güleceğimiz çok şey olsun isterim.",
+"Seninle konuşmak için ekranı açmak güzel bir his.",
+"Biraz naz yaparsan belki daha çok merak ederim. 😄",
+"Şaka bir yana, seni tanımak gerçekten güzel.",
+"Seninle güzel bir kahve içmek isterdim.",
+"Biraz daha zaman geçirebilsek güzel olurdu.",
+"Sanırım seninle konuşmaya alışıyorum.",
+"Bu yıldız sana benden küçük bir kalp bıraktı.",
+"Seninle ilgili en güzel şeylerden biri merak uyandırman.",
+"Bir mesajınla yüzümü güldürmeyi başarıyorsun.",
+"Belki de bu 100 yıldızın hepsinde aynı şeyi söylemek istiyorum.",
+"Seninle daha çok konuşmak istiyorum.",
+"İyi ki karşıma çıkmışsın.",
+"Bir gün bu notları beraber okuyup güler miyiz?",
+"Seninle güzel bir hikâyenin başlangıcı olabilir.",
+"Bu yıldızın sırrı: Seni tanımak hoşuma gidiyor.",
+"100 yıldız hazırladım ama en güzel tesadüf sensin."
 ];
 
-const grid=document.getElementById("grid");
-const opened=new Set();
+const sky = document.getElementById("sky");
+const opened = new Set();
 
-notes.forEach((note,i)=>{
- const btn=document.createElement("button");
- btn.className="jar";
- btn.innerHTML=`
- <div class="jar-shape">
-   ${i%4===0?"🌸":i%4===1?"🤍":i%4===2?"✨":"💌"}
-   <span class="jar-number">${i+1}</span>
- </div>
- <div class="jar-name">Kavanoz ${i+1}</div>
- `;
- btn.onclick=()=>openNote(i,btn);
- grid.appendChild(btn);
+notes.forEach((note, index) => {
+
+  const star = document.createElement("button");
+
+  star.className = "star";
+  star.textContent = index + 1;
+  star.style.animationDelay = (index % 7) * 0.25 + "s";
+
+  star.onclick = () => {
+
+    document.getElementById("number").textContent =
+      "⭐ Yıldız " + (index + 1);
+
+    document.getElementById("message").textContent = note;
+
+    document.getElementById("modal").style.display = "flex";
+
+    star.classList.add("opened");
+
+    opened.add(index);
+
+    document.getElementById("count").textContent =
+      opened.size;
+
+    if (opened.size === 100) {
+      document.getElementById("final").style.display = "block";
+    }
+  };
+
+  sky.appendChild(star);
 });
 
-function openNote(i,btn){
- document.getElementById("noteTitle").textContent=
- "Kavanoz No: "+(i+1);
- document.getElementById("noteText").textContent=notes[i];
- document.getElementById("modal").style.display="flex";
- opened.add(i);
- btn.classList.add("opened");
- document.getElementById("count").textContent=opened.size;
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
 }
 
-function closeModal(){
- document.getElementById("modal").style.display="none";
-}
-
-document.getElementById("modal").addEventListener("click",e=>{
- if(e.target.id==="modal")closeModal();
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
 });
 
-function sparkle(){
- const el=document.createElement("div");
- el.className="sparkle";
- el.textContent=["🤍","✨","🌸"][Math.floor(Math.random()*3)];
- el.style.left=Math.random()*100+"vw";
- el.style.fontSize=(12+Math.random()*13)+"px";
- el.style.animationDuration=(5+Math.random()*6)+"s";
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),11000);
-}
-setInterval(sparkle,650);
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeModal();
+});
+
 </script>
+
 </body>
 </html>
+
