@@ -141,8 +141,8 @@ Senden hemen bir cevap beklemiyorum. Sadece içimden geçenleri bilmeni istedim.
 Evet, yeniden deneyelim ❤️
 </button>
 
-<button class="secondary" onclick="answer('time')">
-Biraz zamana ihtiyacım var 🤍
+<button class="primary" onclick="answer('yes')">
+Evet, yeniden deneyelim ❤️
 </button>
 
 <p id="result"></p>
@@ -179,7 +179,7 @@ function openNote(n){
 async function answer(choice){
  const messages={
   yes:'Evet, yeniden deneyelim ❤️',
-  time:'Biraz zamana ihtiyacım var 🤍'
+  
  };
 
  const result=document.getElementById('result');
