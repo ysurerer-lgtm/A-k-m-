@@ -1,460 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#130d24">
-<title>Bir Tık Fazla Tatlı 💗</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sana Küçük Bir Sürpriz ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#130d24;color:#fff;
- font-family:system-ui,-apple-system,sans-serif;
- min-height:100vh;overflow-x:hidden
-}
-button{font:inherit;cursor:pointer}
-.bg{
- position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(circle at 15% 15%,#783b8a88,transparent 35%),
- radial-gradient(circle at 90% 75%,#5144a588,transparent 40%),
- linear-gradient(145deg,#130d24,#251332);
-}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.star{position:absolute;color:#fff;animation:twinkle 3s infinite alternate}
-@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
-#app{max-width:570px;margin:auto;padding:15px 17px 45px}
-.top{
- display:flex;justify-content:space-between;align-items:center;
- padding:12px 3px;color:#d9b5e8;font-size:11px;
- letter-spacing:2px
-}
-.points{
- border:1px solid #ffffff25;background:#ffffff10;
- padding:9px 14px;border-radius:30px;color:#ffd2f1;
- letter-spacing:0
-}
-.hero{text-align:center;padding:45px 8px 25px}
-.heroIcon{font-size:72px;animation:float 3s infinite ease-in-out}
-@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
-h1{
- font-size:clamp(37px,10vw,55px);line-height:1.1;
- margin:15px 0
-}
-.gradient{
- background:linear-gradient(100deg,#ff9acb,#d1a4ff,#ffcfb5);
- -webkit-background-clip:text;color:transparent
-}
-p{color:#cdbdd8;line-height:1.7;font-size:14px}
-.card{
- background:linear-gradient(145deg,#ffffff15,#ffffff08);
- border:1px solid #ffffff20;border-radius:25px;
- padding:22px;margin:14px 0;
- box-shadow:0 15px 45px #0003;
- backdrop-filter:blur(14px)
-}
-.center{text-align:center}
-.primary{
- width:100%;border:0;border-radius:16px;padding:16px;
- font-weight:850;color:#29142d;
- background:linear-gradient(100deg,#ff9acb,#d4a1ff);
- box-shadow:0 8px 25px #d58bc755;
- transition:.2s
-}
-.primary:active{transform:scale(.97)}
-.secondary{
- border:1px solid #ffffff30;background:#ffffff10;
- color:#fff;border-radius:13px;padding:12px 16px
-}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.tile{
- border:1px solid #ffffff20;border-radius:20px;
- background:#ffffff0b;color:white;padding:18px 9px;
- min-height:130px;text-align:center;transition:.2s
-}
-.tile:active{transform:scale(.95)}
-.tile span{font-size:35px;display:block;margin-bottom:9px}
-.tile strong{font-size:14px}
-.tile small{display:block;color:#c3b1ce;margin-top:5px}
-.tag{font-size:10px;letter-spacing:2px;color:#d7a5ed}
-h2{font-size:24px;margin:10px 0}
-.answer{
- display:block;width:100%;padding:15px;margin:9px 0;
- text-align:left;color:white;background:#ffffff0b;
- border:1px solid #ffffff22;border-radius:14px
-}
-.answer:active{background:#ad67b455}
-.result{
- font-size:17px;line-height:1.8;color:#ffe0f2;
- padding:17px 0
-}
-.progress{height:7px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:14px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff91c7,#c6a1ff);transition:.4s}
-.big{font-size:65px;margin:12px}
-#catchArea{
- height:260px;position:relative;overflow:hidden;
- background:#ffffff0a;border:1px solid #ffffff22;border-radius:20px
-}
-.target{position:absolute;border:0;background:none;font-size:35px}
-#memoryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.memory{
- aspect-ratio:1;border:1px solid #ffffff25;
- border-radius:14px;background:#ffffff12;color:white;
- font-size:27px
-}
-.memory.open{background:#ffffff27}
-footer{text-align:center;color:#94849f;font-size:11px;padding:25px}
-.confetti{
- position:fixed;top:-30px;z-index:99;
- animation:fall 3s linear forwards;pointer-events:none
-}
-@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+body{margin:0;background:linear-gradient(145deg,#160e20,#51233e);color:white;font-family:Arial;min-height:100vh;display:grid;place-items:center;padding:20px}
+.page{display:none;text-align:center;width:100%;max-width:390px;background:#ffffff12;border:1px solid #ffffff25;border-radius:25px;padding:30px 22px;box-shadow:0 15px 50px #0005}
+.page.active{display:block;animation:gel .35s ease}
+@keyframes gel{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+h1{color:#ffabc9;font-size:27px}
+p{line-height:1.7;font-size:17px}
+button{border:0;background:#ff91b9;color:#351326;padding:14px 20px;border-radius:13px;font-size:15px;font-weight:bold;margin:8px;cursor:pointer}
+.small{color:#e9cbd9;font-size:13px}
 </style>
 </head>
 <body>
-<div class="bg"></div><div id="stars"></div>
-<div id="app">
-<div class="top">
- <span>✦ PRIVATE FUN CLUB</span>
- <span class="points">⭐ <b id="score">0</b> PUAN</span>
-</div>
-<div id="screen"></div>
-<footer>Biraz eğlence, biraz merak, bolca gülümseme. 💗</footer>
-</div>
+
+<section class="page active" id="p0">
+<h1>Bir Dakikan Var mı? 💌</h1>
+<p>Sana hazırladığım küçük bir şey var.<br>Merak etme, sınav değil. Şimdilik. 😂</p>
+<button onclick="go(1)">Merak ettim 👀</button>
+</section>
+
+<section class="page" id="p1">
+<h1>İlk Görev 😏</h1>
+<p>Önce dürüst olalım...</p>
+<p>Biraz fazla meraklı mısın?</p>
+<button onclick="go(2)">Evet 🙈</button>
+<button onclick="go(2)">Hayır (inanmadım) 😂</button>
+</section>
+
+<section class="page" id="p2">
+<h1>Ufak Bir Gerçek 🤭</h1>
+<p>Senin merakın güzel de, Google bile bazen senden izin alıp arama yapmalı.</p>
+<button onclick="go(3)">Devam et 😂</button>
+</section>
+
+<section class="page" id="p3">
+<h1>Şimdi Ciddiyet ❤️</h1>
+<p>Bazı insanlar güzeldir, bazıları eğlencelidir...</p>
+<p>Bir de ikisini aynı anda başarıp insanın aklında kalanlar vardır.</p>
+<button onclick="go(4)">Sonraki sayfa ✨</button>
+</section>
+
+<section class="page" id="p4">
+<h1>Bir İltifat Daha 🌹</h1>
+<p>Seninle ilgili en tehlikeli şey ne biliyor musun?</p>
+<p>İnsan, sıradan bir günü bile seninle konuşunca güzel hatırlayabiliyor.</p>
+<button onclick="go(5)">Bir tane daha 🥹</button>
+</section>
+
+<section class="page" id="p5">
+<h1>Minik Bir Şaka 😂</h1>
+<p>Telefonunun şarjı azalınca üzülüyorsun da, benim bu sayfayı hazırlarken harcadığım emeğe yüzde kaç veriyorsun?</p>
+<button onclick="go(6)">100 tabii ki 😎</button>
+</section>
+
+<section class="page" id="p6">
+<h1>Son Bir Şey... 💗</h1>
+<p>Bu sayfanın amacı seni etkilemekten önce yüzünde güzel bir gülümseme bırakmaktı.</p>
+<p>Umarım başarmıştır. 🌷</p>
+<button onclick="go(7)">Gizli mesajı aç 🔐</button>
+</section>
+
+<section class="page" id="p7">
+<h1>Sana Özel ❤️</h1>
+<p>Belki bunu herkes söylemez ama bazı insanların varlığı bile güzel bir ayrıntıdır.</p>
+<p>Sen de benim için öyle bir ayrıntısın.</p>
+<p>İyi ki denk geldik. ✨</p>
+<button onclick="go(0)">Baştan yaşa ↻</button>
+</section>
+
 <script>
-const $=id=>document.getElementById(id);
-let points=0,completed=[];
-let timer=null,catchTimer=null;
-let currentQuestion=0,quizAnswers=[];
-function award(id,n=15){
- if(!completed.includes(id)){
-  completed.push(id);points+=n;
-  $('score').textContent=points;
- }
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+window.scrollTo(0,0);
 }
-function confetti(){
- for(let i=0;i<45;i++){
-  let e=document.createElement('div');
-  e.className='confetti';
-  e.textContent=['💗','✨','🌸','⭐','🎀','💜'][Math.floor(Math.random()*6)];
-  e.style.left=Math.random()*100+'vw';
-  e.style.animationDelay=Math.random()*.8+'s';
-  e.style.fontSize=15+Math.random()*15+'px';
-  document.body.appendChild(e);
-  setTimeout(()=>e.remove(),4000);
- }
-}
-function stars(){
- for(let i=0;i<40;i++){
-  let s=document.createElement('span');
-  s.className='star';s.textContent='✦';
-  s.style.left=Math.random()*100+'%';
-  s.style.top=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*3+'s';
-  $('stars').appendChild(s);
- }
-}
-function base(title,emoji){
- clearInterval(timer);clearInterval(catchTimer);
- $('screen').innerHTML=`
- <div class="card center">
-  <div class="big">${emoji}</div>
-  <div class="tag">ÖZEL GÖREV</div>
-  <h2 class="gradient">${title}</h2>
-  <div id="gameContent"></div>
-  <button class="secondary" onclick="menu()">← Ana menü</button>
- </div>`;
-}
-function home(){
- $('screen').innerHTML=`
- <div class="hero">
-  <div class="heroIcon">🎀</div>
-  <div class="tag">SADECE GÜZEL ENERJİ</div>
-  <h1 class="gradient">BİR TIK<br>FAZLA TATLI</h1>
-  <p>Burada sıradan şeyler yok.<br>Biraz oyun, biraz kahkaha ve birkaç beklenmedik sürpriz var.</p>
- </div>
- <div class="card center">
-  <div class="big">🕹️</div>
-  <h2>Gizli eğlence kulübüne hoş geldin!</h2>
-  <p>Bir uyarı: Buradan çıkarken gülümseme ihtimalin oldukça yüksek.</p>
-  <button class="primary" onclick="menu()">İÇERİ GİR ✨</button>
- </div>`;
-}
-function menu(){
- clearInterval(timer);clearInterval(catchTimer);
- $('screen').innerHTML=`
- <div class="card">
-  <div class="tag">EĞLENCE MERKEZİ</div>
-  <h2 class="gradient">Bugün ne yapıyoruz?</h2>
-  <p>İstediğin bölüme gir. Her bölümün kendine ait sürprizi var.</p>
-  <div class="progress"><span style="width:${completed.length/7*100}%"></span></div>
-  <small>${completed.length} bölüm keşfedildi · ${points} puan</small>
- </div>
- <div class="grid">
-  <button class="tile" onclick="catchGame()"><span>💗</span><strong>Kalp Avı</strong><small>Refleks oyunu</small></button>
-  <button class="tile" onclick="funQuiz()"><span>🧠</span><strong>Karakter Testi</strong><small>Seni çözelim</small></button>
-  <button class="tile" onclick="memoryGame()"><span>🃏</span><strong>Emoji Hafıza</strong><small>Eşleri bul</small></button>
-  <button class="tile" onclick="movieGame()"><span>🎬</span><strong>Emoji Dedektifi</strong><small>Filmi tahmin et</small></button>
-  <button class="tile" onclick="jokeGame()"><span>🤣</span><strong>Mizah Kulübü</strong><small>Zekice şakalar</small></button>
-  <button class="tile" onclick="fortune()"><span>🔮</span><strong>Gelecekten Mesaj</strong><small>Sürpriz haber</small></button>
-  <button class="tile" onclick="compliments()"><span>🌷</span><strong>İltifat Makinesi</strong><small>Tatlı sözler</small></button>
-  <button class="tile" onclick="mystery()"><span>🎁</span><strong>Sürpriz Odası</strong><small>Gizemli hediyeler</small></button>
-  <button class="tile" onclick="challenge()"><span>🎯</span><strong>Mini Görevler</strong><small>Biraz hareket</small></button>
-  <button class="tile" onclick="finalPage()"><span>💌</span><strong>Gizli Final</strong><small>Son sürpriz</small></button>
- </div>`;
-}
-const jokes=[
-["Biri sana 'çok değişmişsin' derse ne yaparsın?","Aynaya bakıp 'sen de bayağı dedikoducusun' dersin. 😂"],
-["Bir insanın olgunlaştığını nasıl anlarsın?","Eskiden tartışırdı, şimdi sadece 'peki' yazıyor. 😭"],
-["Telefonumun şarjı yüzde 1. Sence ne yapmalıyım?","Hayatındaki bazı insanlara gösterdiğin sabrı telefona da gösterme. Şarja tak. 🔋"],
-["Birisi 'ben çok dürüstüm' diyorsa?","Genelde birazdan söyleyeceği şey için önceden özür diliyordur. 🤣"],
-["İnsan neden gece 03.00'te hayatını sorgular?","Çünkü gündüz meşgul, gece yönetim kurulu toplanıyor. 😭"],
-["Sence en büyük yeteneğim ne?","Bir şeyi beş dakika arayıp elimde olduğunu fark etmek. 🫠"],
-["Birisi sana 'sürprizim var' derse?","Önce güzel bir şey beklerim, sonra psikolojik olarak her şeye hazırlanırım. 😂"],
-["Hayat bir film olsa türü ne olurdu?","Komedi. Senaryo biraz karışık ama oyuncular idare ediyor. 🎬"],
-["Birisi 'son bir şey söyleyeceğim' derse?","O konuşmanın en az 45 dakika süreceğini bilirsin. 😭"],
-["Neden bazı insanlar mesajı görüp cevap vermez?","Cevabı zihninde yazıp göndermeyi unutmuş olabilir. Zihinsel internet kesintisi. 🤭"],
-["En pahalı şey nedir?","Birinin '5 dakikaya hazırım' sözü. Çünkü bazen 2 saat sürüyor. 😂"],
-["Birisi 'ben normalim' diyorsa?","Normal insanların bunu açıklama ihtiyacı olmaz. 😭"]
-];
-let jokeIndex=0;
-function jokeGame(){
- base('Mizah Kulübü','🤣');
- $('gameContent').innerHTML=`
- <p>Kalite kontrolünden geçmiş, hafif absürt, biraz da gerçek hayat mizahı.</p>
- <div class="result" id="jokeText"></div>
- <button class="primary" onclick="nextJoke()">YENİ ŞAKA GETİR 😂</button>`;
- nextJoke();
-}
-function nextJoke(){
- let j=jokes[jokeIndex++%jokes.length];
- $('jokeText').innerHTML='<b>'+j[0]+'</b><br><br>'+j[1];
- award('jokes');
-}
-const compliments=[
- "Senin enerjinde insanın sohbeti uzatası geliyor. ✨",
- "Gülümsemenin bir ortama iyi gelme ihtimali yüksek. 🌷",
- "Bazı insanlar kendini anlatmadan da merak uyandırır. 🤭",
- "Tatlı olmak için bu kadar uğraşmana gerek yokmuş. 💗",
- "Umarım bugün sana en az senin kadar güzel davranır.",
- "Sende güzel bir sohbetin devamını getirme potansiyeli var. 👀",
- "Biraz fazla tatlılık var ama şikâyetçi değiliz. 😂",
- "Güzel enerjini saklama, dünyaya lazım."
-];
-function compliments(){
- base('İltifat Makinesi','🌷');
- $('gameContent').innerHTML=`
- <p>Bu makinenin ayarları biraz tatlıya kaçmış olabilir.</p>
- <div class="result" id="complimentText"></div>
- <button class="primary" onclick="nextCompliment()">BİR TANE DAHA 💗</button>`;
- nextCompliment();
-}
-function nextCompliment(){
- $('complimentText').textContent=compliments[Math.floor(Math.random()*compliments.length)];
- award('compliments');
-}
-const fortunes=[
-"Yakın zamanda güzel bir haber alma ihtimalin var. 🍀",
-"Bir sohbet beklediğinden daha keyifli geçebilir. 👀",
-"Bugün kendine ayırdığın zaman sana iyi gelecek. 🌷",
-"Bir gülümsemenin arkasında güzel bir anı saklı olabilir. ✨",
-"Şans kapını çalarsa önce kim olduğunu sor. 😂",
-"Bugünün küçük sürprizi henüz seni bulmadı. 💗"
-];
-function fortune(){
- base('Gelecekten Mesaj','🔮');
- $('gameContent').innerHTML=`
- <p>Gelecekten gelen mesajı okumak için butona bas.</p>
- <div class="result" id="fortuneText">Sinyal bekleniyor... ✨</div>
- <button class="primary" onclick="readFortune()">MESAJI ÇÖZ</button>`;
-}
-function readFortune(){
- $('fortuneText').textContent=fortunes[Math.floor(Math.random()*fortunes.length)];
- award('fortune');
-}
-const questions=[
- {q:"Bir günlüğüne süper gücün olsa?",a:["Zihin okumak 👀","Işınlanmak 🚀","Zamanı durdurmak ⏳"]},
- {q:"Birlikte bir aktivite seçsen?",a:["Lunapark 🎡","Gece sohbeti 🌙","Spontane gezi 🚗"]},
- {q:"Seni en hızlı ne güldürür?",a:["İnce mizah 😂","Absürt şeyler 🤣","Beklenmedik olaylar 😭"]},
- {q:"Bir mesajın sonuna hangi emoji yakışır?",a:["👀","😂","💗"]},
- {q:"Bir film karakteri olsan?",a:["Başrol yıldızı ⭐","Komedi karakteri 🎭","Gizemli karakter 🕵️"]},
- {q:"Bir gün tamamen boş olsa?",a:["Yeni yer keşfederim 🌎","Dinlenirim 🛋️","Bir maceraya atılırım 🎢"]}
-];
-let qIndex=0;
-function funQuiz(){
- qIndex=0;base('Karakter Testi','🧠');showQuestion();
-}
-function showQuestion(){
- let q=questions[qIndex];
- $('gameContent').innerHTML=`
- <div class="tag">SORU ${qIndex+1} / ${questions.length}</div>
- <div class="progress"><span style="width:${qIndex/questions.length*100}%"></span></div>
- <h3>${q.q}</h3>
- ${q.a.map((x,i)=>`<button class="answer" onclick="selectAnswer(${i})">${x}</button>`).join('')}`;
-}
-function selectAnswer(i){
- qIndex++;
- if(qIndex<questions.length)showQuestion();
- else{
- let outcomes=[
- "Gizemli karakter! Seni çözmek için biraz daha sohbet etmek gerekiyor. 👀",
- "Komedi yıldızı! Seninle sıkılmak biraz zor görünüyor. 😂",
- "Tatlı maceracı! Güzel anılar biriktirmeye hazırsın. 🌈"
- ];
- $('gameContent').innerHTML=`
- <div class="big">🏆</div><h3>Analiz tamamlandı!</h3>
- <div class="result">${outcomes[quizAnswers.reduce((a,b)=>a+b,i)%3]}</div>`;
- award('quiz',25);
- }
- quizAnswers.push(i);
-}
-const movies=[
- {q:"🦁👑",a:["Aslan Kral","Madagaskar","Shrek"],correct:0},
- {q:"❄️👸⛄",a:["Rapunzel","Karlar Ülkesi","Moana"],correct:1},
- {q:"🕷️👨🏙️",a:["Batman","Örümcek Adam","Iron Man"],correct:1},
- {q:"🐠🔎🌊",a:["Kayıp Balık Nemo","Deniz Kızı","Moana"],correct:0},
- {q:"🧙‍♂️⚡🏰",a:["Harry Potter","Yüzüklerin Efendisi","Narnia"],correct:0},
- {q:"🚢🧊❤️",a:["Titanic","Avatar","Jumanji"],correct:0}
-];
-let movieIndex=0,movieScore=0;
-function movieGame(){
- movieIndex=0;movieScore=0;showMovie();
-}
-function showMovie(){
- base('Emoji Dedektifi','🎬');
- let m=movies[movieIndex];
- $('gameContent').innerHTML=`
- <p>Emojilere bak ve filmi bul bakalım!</p>
- <div class="big">${m.q}</div>
- <div class="tag">FİLM ${movieIndex+1}/${movies.length}</div>
- ${m.a.map((x,i)=>`<button class="answer" onclick="movieAnswer(${i})">${x}</button>`).join('')}`;
-}
-function movieAnswer(i){
- if(i===movies[movieIndex].correct)movieScore++;
- movieIndex++;
- if(movieIndex<movies.length)showMovie();
- else{
- base('Dedektif Sonucu','🏆');
- $('gameContent').innerHTML=`<div class="result">${movieScore}/${movies.length} doğru cevap!<br>${movieScore===6?'Film hafızan inanılmaz! 🍿':movieScore>=4?'Gayet iyi dedektif! 🕵️':'Biraz daha film gecesi lazım. 😂'}</div>`;
- award('movie',20);
- }
-}
-let emojis=['🍓','🌙','🐱','🎈','🍕','🌈','🦋','🍒'];
-let memoryCards=[],first=null,lock=false,matches=0;
-function memoryGame(){
- base('Emoji Hafıza','🃏');
- memoryCards=[...emojis,...emojis].sort(()=>Math.random()-.5);
- first=null;lock=false;matches=0;
- drawMemory();
-}
-function drawMemory(){
- $('gameContent').innerHTML=`
- <p>Aynı emojileri eşleştir. Hafızanı test edelim!</p>
- <div id="memoryGrid">${memoryCards.map((x,i)=>`<button class="memory" id="mem${i}" onclick="flip(${i})">?</button>`).join('')}</div>
- <p id="memoryStatus">Bulunan çift: 0 / 8</p>`;
-}
-function flip(i){
- if(lock||$('mem'+i).classList.contains('open'))return;
- let el=$('mem'+i);el.textContent=memoryCards[i];el.classList.add('open');
- if(first===null){first=i;return}
- if(memoryCards[first]===memoryCards[i]){
-  first=null;matches++;
-  $('memoryStatus').textContent='Bulunan çift: '+matches+' / 8';
-  if(matches===8){$('memoryStatus').textContent='EFSANE! Hepsini buldun! 🎉';award('memory',30);confetti()}
- }else{
-  lock=true;let prev=first;first=null;
-  setTimeout(()=>{el.textContent='?';el.classList.remove('open');$('mem'+prev).textContent='?';$('mem'+prev).classList.remove('open');lock=false},700);
- }
-}
-let catchCount=0,seconds=15;
-function catchGame(){
- base('Kalp Avı','💗');
- $('gameContent').innerHTML=`
- <p>15 saniyede olabildiğince fazla kalp yakala!</p>
- <h2 id="clock">15</h2>
- <p>Yakaladığın kalp: <b id="caught">0</b></p>
- <div id="catchArea"></div>
- <br><button class="primary" onclick="startCatch()">OYUNA BAŞLA</button>`;
-}
-function startCatch(){
- clearInterval(timer);clearInterval(catchTimer);
- catchCount=0;seconds=15;
- $('caught').textContent=0;$('clock').textContent=15;
- $('catchArea').innerHTML='';
- function spawn(){
-  let h=document.createElement('button');
-  h.className='target';h.textContent=['💗','💖','💝','💜'][Math.floor(Math.random()*4)];
-  h.style.left=Math.random()*80+'%';h.style.top=Math.random()*78+'%';
-  h.onclick=()=>{catchCount++;$('caught').textContent=catchCount;h.remove()};
-  $('catchArea').appendChild(h);setTimeout(()=>h.remove(),1000);
- }
- spawn();catchTimer=setInterval(spawn,550);
- timer=setInterval(()=>{
-  seconds--;$('clock').textContent=seconds;
-  if(seconds<=0){
-   clearInterval(timer);clearInterval(catchTimer);
-   $('catchArea').innerHTML='';
-   $('gameContent').innerHTML+=`<div class="result">${catchCount} kalp yakaladın! ${catchCount>=12?'Refleks canavarı!':'Bir dahaki sefere rekoru kırarsın!'}</div>`;
-   award('catch',catchCount+10);confetti();
-  }
- },1000);
-}
-function mystery(){
- base('Sürpriz Odası','🎁');
- $('gameContent').innerHTML=`
- <p>Üç hediyeden birini seç. Her birinin içinde farklı bir şey var.</p>
- <div class="grid">
- ${[1,2,3].map((x)=>`<button class="tile" onclick="openGift(${x})"><span>🎁</span><strong>Hediye ${x}</strong></button>`).join('')}
- </div><div class="result" id="giftResult"></div>`;
-}
-const gifts=[
- "Bugün sana bol kahkaha, güzel haberler ve bolca şans diliyorum. 🍀",
- "Bu hediyeden sana bir görev çıktı: Kendine güzel bir kahve veya sevdiğin bir içecek ısmarla. ☕",
- "Gizli not: Bu siteyi hazırlayan kişi senin gülümsemeni umuyor. 🤭"
-];
-function openGift(n){
- $('giftResult').textContent=gifts[n-1];
- award('gift');confetti();
-}
-const tasks=[
- "Bugün seni güldüren en komik şeyi hatırla. 😂",
- "En sevdiğin şarkıyı aç ve keyfini çıkar. 🎵",
- "Birine içten bir iltifat et. 🌷",
- "Bugün kendine küçük bir iyilik yap. 💗",
- "En komik emojini seç. 🤣",
- "Aklına gelen ilk güzel anıyı hatırla. ✨"
-];
-function challenge(){
- base('Mini Görevler','🎯');
- let t=tasks[Math.floor(Math.random()*tasks.length)];
- $('gameContent').innerHTML=`
- <p>Günün küçük görevi hazır!</p>
- <div class="result">${t}</div>
- <button class="primary" onclick="award('task');this.textContent='GÖREV TAMAMLANDI ⭐';this.disabled=true">GÖREVİ TAMAMLA</button>`;
-}
-function finalPage(){
- base('Gizli Final','💌');
- $('gameContent').innerHTML=`
- <p>Buraya kadar geldiysen artık son sürprizi hak ettin.</p>
- <div class="big">🔐</div>
- <button class="primary" onclick="revealFinal()">SON SÜRPRİZİ AÇ</button>
- <div id="finalText"></div>`;
-}
-function revealFinal(){
- $('finalText').innerHTML=`
- <div class="result">
- <div class="big">🥹💗</div>
- Aslında bütün bu küçük oyunların arkasında çok basit bir fikir var.<br><br>
- Biraz olsun yüzünü güldürmek, güzel vakit geçirmeni sağlamak ve sana sıradan olmayan bir sürpriz hazırlamak istedim.<br><br>
- Umarım burada geçirdiğin birkaç dakika gününün güzel bir parçası olmuştur.<br><br>
- Bir de son bir şey...<br><br>
- <b>Gülümsemeyi ihmal etme. Çünkü sana gerçekten yakışıyor. 🤍</b>
- </div>`;
- award('final',30);confetti();
-}
-stars();home();
 </script>
 </body>
 </html>
